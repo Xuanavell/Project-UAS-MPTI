@@ -1,0 +1,19 @@
+{
+  "name": "SiagaGempa Jateng — Sistem Informasi & Peringatan Dini Gempa",
+  "short_name": "SiagaGempa",
+  "description": "Aplikasi PWA Sistem Informasi dan Peringatan Dini Gempa berbasis data terbuka BMKG untuk wilayah pilot Provinsi Jawa Tengah (SKPL-SC-08).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0b4f6c",
+  "lang": "id",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
