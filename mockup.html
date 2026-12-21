@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup UI/UX — SiagaGempa Jateng (SKPL-SC-08)</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #dce2ea;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-soft: #eaf2f9;
+      --safe: #15803d;
+      --safe-soft: #ecfdf3;
+      --danger: #c62828;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Toolbar Non-Cetak */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tbtn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .tbtn.active, .tbtn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .sheet {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    /* Header Dokumen */
+    .doc-cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    .doc-cover h1 { font-size: 1.45rem; color: var(--text); margin-bottom: 4px; }
+    .doc-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .doc-meta div span { display: block; color: var(--muted); font-size: 0.74rem; }
+    .doc-meta div strong { color: var(--text); }
+
+    /* Design System Strip */
+    .ds-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 26px;
+    }
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .num {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .swatch-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      background: var(--subtle);
+      font-size: 0.78rem;
+    }
+    .swatch-color { width: 26px; height: 26px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.08); }
+
+    /* Grid Mockup Mobile */
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .mockup-unit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .unit-caption {
+      width: 100%;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .unit-caption h3 { font-size: 0.94rem; margin-top: 2px; }
+    .unit-caption p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Frame Smartphone */
+    .phone {
+      width: 274px;
+      background: #ffffff;
+      border: 6px solid #1e293b;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .phone-status {
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 4px 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .phone-header {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+    .phone-body {
+      padding: 10px;
+      background: #f5f7fa;
+      flex: 1;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+    .phone-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 2px;
+      text-align: center;
+      font-size: 0.6rem;
+      color: var(--muted);
+    }
+    .phone-nav .act { color: var(--primary); font-weight: 700; }
+
+    /* Mini UI Elements di dalam Mockup */
+    .m-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 9px;
+    }
+    .m-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+    .m-tag.blue { background: var(--primary-soft); color: var(--primary); }
+    .m-tag.green { background: var(--safe-soft); color: var(--safe); }
+    .m-tag.red { background: var(--danger-soft); color: var(--danger); }
+    .m-tag.amber { background: var(--warn-soft); color: var(--warn); }
+    .m-tag.gray { background: #e2e8f0; color: #475569; }
+
+    .m-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      border: 1px solid transparent;
+    }
+    .m-btn.primary { background: var(--primary); color: #fff; }
+    .m-btn.safe { background: var(--safe); color: #fff; }
+    .m-btn.danger { background: var(--danger); color: #fff; }
+    .m-btn.outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+
+    .m-row { display: flex; gap: 6px; align-items: center; }
+    .m-between { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .m-mag {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      line-height: 1.05;
+    }
+    .m-mag.med { background: #d97706; }
+    .m-mag.high { background: var(--danger); }
+    .m-mag.low { background: var(--safe); }
+
+    /* Desktop Mockup Frame */
+    .desktop-stack { display: flex; flex-direction: column; gap: 24px; }
+    .browser-frame {
+      width: 100%;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .browser-bar {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: #64748b; display: inline-block; }
+    .url-bar {
+      background: #0f172a;
+      padding: 3px 10px;
+      border-radius: 5px;
+      flex: 1;
+      max-width: 420px;
+      font-family: monospace;
+      font-size: 0.72rem;
+    }
+    .desk-nav {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+    .desk-links { display: flex; gap: 14px; color: var(--muted); }
+    .desk-links .act { color: var(--primary); font-weight: 700; }
+    .desk-body {
+      padding: 16px 18px;
+      background: #f5f7fa;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+
+    .hidden-section { display: none !important; }
+
+    /* Aturan Cetak PDF untuk Dosen */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #fff; font-size: 12px; }
+      .toolbar { display: none !important; }
+      .sheet { max-width: 100%; margin: 0; padding: 0; }
+      .doc-cover, .ds-card, .mockup-unit { box-shadow: none; }
+      .doc-cover { padding: 16px 20px; margin-bottom: 14px; }
+      .ds-card { padding: 14px 16px; margin-bottom: 16px; }
+      .mobile-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .mockup-unit { padding: 12px; break-inside: avoid; page-break-inside: avoid; }
+      .phone { width: 248px; border-width: 5px; }
+      .phone-body { min-height: 360px; }
+      #mobileSection { page-break-before: always; break-before: page; }
+      .section-title { break-after: avoid; page-break-after: avoid; }
+      .desktop-stack { gap: 14px; }
+      .desk-body { padding: 12px 14px; gap: 10px; }
+      .page-break { page-break-before: always; break-before: page; }
+    }
+
+    @media (max-width: 720px) {
+      .doc-meta { grid-template-columns: repeat(2, 1fr); }
+      .desk-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toolbar Kontrol -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <strong>Dokumen Mockup UI/UX — SiagaGempa Jateng</strong>
+      <button class="tbtn active" id="filterAll">Semua Layar</button>
+      <button class="tbtn" id="filterMobile">Mobile (8 Layar)</button>
+      <button class="tbtn" id="filterDesktop">Desktop (2 Layar)</button>
+    </div>
+    <div class="toolbar-group">
+      <a href="./index.html" class="tbtn">Buka Aplikasi Demo</a>
+      <button class="tbtn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <!-- Sampul / Identitas Dokumen Mockup -->
+    <section class="doc-cover">
+      <span class="m-tag blue" style="margin-bottom:6px;">DOKUMEN DESAIN ANTARMUKA (MOCKUP UI/UX) • REFERENSI SKPL-SC-08 REVISI B</span>
+      <h1>Aplikasi Web PWA Sistem Informasi & Peringatan Dini Gempa (BMKG)</h1>
+      <p style="color:var(--muted);margin-top:4px;">
+        Rancangan antarmuka responsif (Mobile & Desktop) dengan pendekatan sederhana, ramah pengguna saat kondisi darurat, mendukung Multi-Mode (Masyarakat Umum, Guru/Sekolah, Orang Tua), wilayah pilot Provinsi Jawa Tengah.
+      </p>
+      <div class="doc-meta">
+        <div><span>Penyusun (Kelompok 08)</span><strong>Shofia Nurul Husna (A11.2024.15957)<br/>Calysta Cayla Putri A. (A11.2024.15978)</strong></div>
+        <div><span>Institusi</span><strong>Teknik Informatika<br/>Universitas Dian Nuswantoro</strong></div>
+        <div><span>Mitra / Sumber Data</span><strong>BMKG (Open Data API)<br/>OpenStreetMap & Leaflet</strong></div>
+        <div><span>Cakupan Layar</span><strong>8 Layar Mobile (UC-01 – UC-07)<br/>2 Layar Desktop Responsif</strong></div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Design System -->
+    <section class="ds-card">
+      <div class="section-title"><span class="num">01</span> Sistem Desain (Palet Warna, Tipografi & Ikon)</div>
+      <div class="swatch-row">
+        <div class="swatch"><span class="swatch-color" style="background:#0f4c81;"></span><div><strong>Biru Utama</strong><br/>#0F4C81 (Navigasi & Aksi)</div></div>
+        <div class="swatch"><span class="swatch-color" style="background:#15803d;"></span><div><strong>Hijau Aman</strong><br/>#15803D (Evakuasi & Saya Aman)</div></div>
+        <div class="swatch"><span class="swatch-color" style="background:#c62828;"></span><div><strong>Merah Darurat</strong><br/>#C62828 (Peringatan & M ≥ 5.5)</div></div>
+        <div class="swatch"><span class="swatch-color" style="background:#b45309;"></span><div><strong>Kuning Siaga</strong><br/>#B45309 (Offline / M 4.5–5.4)</div></div>
+        <div class="swatch"><span class="swatch-color" style="background:#f5f7fa;"></span><div><strong>Latar Netral</strong><br/>#F5F7FA / #FFFFFF</div></div>
+        <div class="swatch"><div><strong>Tipografi & Ikon</strong><br/>Sans-serif Sistem • SVG Line Icons 1.9px (Non-Emoji)</div></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN MOBILE MOCKUP (8 LAYAR) -->
+    <section id="mobileSection">
+      <div class="section-title"><span class="num">02</span> Mockup Antarmuka Mobile (Smartphone PWA — 8 Layar Utama)</div>
+      <div class="mobile-grid">
+
+        <!-- M-01: Init Config & Mode Pengguna (UC-06) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-01 • Init_Config & UC-06</div>
+            <h3>Konfigurasi Awal & Pilih Mode</h3>
+            <p>Pemilihan peran pengguna serta permintaan izin GPS & notifikasi saat pertama membuka PWA.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:41</span><span>4G • 100%</span></div>
+            <div class="phone-header"><span>SiagaGempa Jateng</span><span class="m-tag blue">Awal</span></div>
+            <div class="phone-body">
+              <div style="padding:4px 2px;">
+                <strong style="font-size:0.84rem;display:block;">Selamat Datang</strong>
+                <span style="color:var(--muted);">Pilih mode penggunaan sesuai kebutuhan Anda:</span>
+              </div>
+              <div class="m-card">
+                <strong>Masyarakat Umum</strong>
+                <div style="color:var(--muted);font-size:0.66rem;">Info gempa, peringatan dini, peta titik kumpul & mitigasi.</div>
+              </div>
+              <div class="m-card" style="border:1.5px solid var(--primary);background:var(--primary-soft);">
+                <div class="m-between"><strong>Guru / Sekolah</strong><span class="m-tag blue">Dipilih</span></div>
+                <div style="color:var(--muted);font-size:0.66rem;">Evakuasi murid SD, materi ajar ramah anak & kabar ke wali murid.</div>
+              </div>
+              <div class="m-card">
+                <strong>Orang Tua</strong>
+                <div style="color:var(--muted);font-size:0.66rem;">Pantau keselamatan keluarga, cerita anak & fitur Saya Aman.</div>
+              </div>
+              <div class="m-card" style="background:var(--subtle);">
+                <div class="m-between" style="margin-bottom:4px;"><span>Akses Lokasi GPS</span><span class="m-tag green">Aktif</span></div>
+                <div class="m-between"><span>Notifikasi Web Push (FCM)</span><span class="m-tag green">Aktif</span></div>
+              </div>
+              <div style="margin-top:auto;">
+                <span class="m-btn primary">Lanjutkan sebagai Guru/Sekolah</span>
+              </div>
+            </div>
+            <div class="phone-nav"><span class="act">Beranda</span><span>Gempa</span><span>Peta</span><span>Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-02: Beranda Guru/Sekolah (UC-06) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-02 • Beranda Multi-Mode</div>
+            <h3>Beranda (Mode Guru/Sekolah)</h3>
+            <p>Ringkasan gempa terkini BMKG, titik kumpul terdekat, dan pintasan khusus guru/orang tua.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:42</span><span>4G • 100%</span></div>
+            <div class="phone-header"><span>SiagaGempa</span><span class="m-tag blue">Guru/Sekolah</span></div>
+            <div class="phone-body">
+              <div class="m-card" style="border-left:3px solid var(--primary);">
+                <strong>Beranda Guru & Sekolah</strong>
+                <div style="color:var(--muted);font-size:0.65rem;">Semarang Tengah, Jawa Tengah</div>
+                <div class="m-row" style="margin-top:7px;">
+                  <span class="m-btn safe">Saya Aman</span>
+                  <span class="m-btn outline">Peta Evakuasi</span>
+                </div>
+              </div>
+              <div class="m-card">
+                <div class="m-between" style="margin-bottom:6px;"><strong>Gempa Terkini BMKG</strong><span class="m-tag green">Terhubung</span></div>
+                <div class="m-row">
+                  <div class="m-mag med"><span>MAG</span>5.1</div>
+                  <div>
+                    <strong>28 km Tenggara Cilacap</strong>
+                    <div style="color:var(--muted);font-size:0.64rem;">Kedalaman 18 km • Tidak tsunami</div>
+                    <div style="color:var(--muted);font-size:0.64rem;">Dirasakan II-III Semarang</div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-card">
+                <div class="m-between" style="margin-bottom:4px;"><strong>Titik Kumpul Terdekat</strong><span class="m-tag green">0.8 km</span></div>
+                <div>Lap. SD N Pleburan 01 / Simpang Lima</div>
+                <div style="color:var(--muted);font-size:0.64rem;">Estimasi jalan kaki ±10 menit • Kapasitas 1.800</div>
+              </div>
+              <div class="m-card">
+                <strong style="display:block;margin-bottom:5px;">Pintasan Guru / Sekolah</strong>
+                <div class="m-row">
+                  <span class="m-btn primary">Bahan Ajar Anak</span>
+                  <span class="m-btn outline">Prosedur Kelas</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-nav"><span class="act">Beranda</span><span>Gempa</span><span>Peta</span><span>Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-03: Informasi Gempa (UC-01) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-03 • UC-01 (SKPL-F001)</div>
+            <h3>Informasi Gempa & Episenter</h3>
+            <p>Parameter gempa lengkap dari API BMKG, peta episenter Leaflet/OSM, dan riwayat kejadian.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:43</span><span>4G • 100%</span></div>
+            <div class="phone-header"><span>Informasi Gempa</span><span class="m-tag gray">BMKG Live</span></div>
+            <div class="phone-body">
+              <div class="m-card" style="padding:0;overflow:hidden;">
+                <svg viewBox="0 0 250 110" style="display:block;width:100%;background:#dbeafe;">
+                  <path d="M10,55 Q70,40 130,52 T245,48 L245,110 L10,110 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                  <circle cx="95" cy="76" r="24" fill="#ef4444" fill-opacity="0.22" stroke="#c62828" stroke-width="1"/>
+                  <circle cx="95" cy="76" r="6" fill="#c62828" stroke="#fff" stroke-width="2"/>
+                  <line x1="95" y1="76" x2="152" y2="48" stroke="#475569" stroke-dasharray="4,3" stroke-width="1.3"/>
+                  <circle cx="152" cy="48" r="5" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                  <text x="158" y="46" font-size="8" font-weight="bold" fill="#0f4c81">Semarang</text>
+                  <text x="64" y="102" font-size="8" font-weight="bold" fill="#991b1b">Episenter M 5.1</text>
+                </svg>
+                <div style="padding:8px;">
+                  <strong>28 km Tenggara CILACAP-JATENG</strong>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px;font-size:0.65rem;">
+                    <div style="background:var(--subtle);padding:4px 6px;border-radius:4px;">Kedalaman: <strong>18 km</strong></div>
+                    <div style="background:var(--subtle);padding:4px 6px;border-radius:4px;">Koordinat: <strong>7.62 LS</strong></div>
+                    <div style="background:var(--subtle);padding:4px 6px;border-radius:4px;">Jarak: <strong>162 km</strong></div>
+                    <div style="background:var(--safe-soft);padding:4px 6px;border-radius:4px;color:var(--safe);"><strong>Tidak Tsunami</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-weight:700;font-size:0.72rem;margin-top:2px;">Riwayat Gempa Terkini</div>
+              <div class="m-card m-row">
+                <div class="m-mag low" style="width:34px;height:30px;font-size:0.7rem;">4.4</div>
+                <div><strong>11 km TimurLaut Batang</strong><div style="color:var(--muted);font-size:0.63rem;">16 Des • 10 km • III Batang</div></div>
+              </div>
+              <div class="m-card m-row">
+                <div class="m-mag med" style="width:34px;height:30px;font-size:0.7rem;">5.4</div>
+                <div><strong>68 km BaratDaya Bantul</strong><div style="color:var(--muted);font-size:0.63rem;">14 Des • 24 km • III Klaten</div></div>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span class="act">Gempa</span><span>Peta</span><span>Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-04: Peringatan Dini Gempa (UC-02) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-04 • UC-02 (Emergency_Alert)</div>
+            <h3>Notifikasi Peringatan Darurat</h3>
+            <p>Pop-up alarm audio-visual saat gempa masuk radius pengguna beserta tombol tindakan cepat.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status" style="background:#991b1b;"><span>09:44</span><span>ALERT • FCM</span></div>
+            <div class="phone-body" style="background:#7f1d1d;justify-content:center;">
+              <div class="m-card" style="padding:0;overflow:hidden;border:2px solid #ef4444;">
+                <div style="background:#c62828;color:#fff;padding:10px 12px;">
+                  <strong style="font-size:0.84rem;display:block;">PERINGATAN DINI GEMPA</strong>
+                  <span style="font-size:0.64rem;opacity:0.92;">Sumber Resmi BMKG • Masuk Radius Anda</span>
+                </div>
+                <div style="padding:10px;display:flex;flex-direction:column;gap:8px;">
+                  <div class="m-row">
+                    <div class="m-mag high"><span>MAG</span>5.8</div>
+                    <div>
+                      <strong style="color:var(--danger);">14 km Selatan Semarang</strong>
+                      <div style="color:var(--muted);font-size:0.64rem;">Kedalaman 12 km • Jarak 10.9 km</div>
+                    </div>
+                  </div>
+                  <div style="background:var(--danger-soft);border:1px solid #fecaca;border-radius:6px;padding:7px;color:#7f1d1d;font-size:0.66rem;">
+                    <strong>Instruksi Guru/Sekolah:</strong><br/>
+                    Pimpin siswa MERUNDUK, BERLINDUNG di kolong meja, dan BERPEGANGAN hingga guncangan reda.
+                  </div>
+                  <span class="m-btn safe">Kirim Status "Saya Aman"</span>
+                  <span class="m-btn primary">Buka Peta Titik Kumpul</span>
+                  <div class="m-row">
+                    <span class="m-btn outline">Matikan Suara</span>
+                    <span class="m-btn outline">Tutup</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span>Gempa</span><span>Peta</span><span>Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-05: Peta Titik Kumpul Aman (UC-03) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-05 • UC-03 (SKPL-F003)</div>
+            <h3>Peta Titik Kumpul Aman Jateng</h3>
+            <p>Peta GIS interaktif 52 lokasi terverifikasi di Jawa Tengah dengan rute & jarak evakuasi.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:45</span><span>GPS Aktif</span></div>
+            <div class="phone-header"><span>Titik Kumpul Aman</span><span class="m-tag green">52 Lokasi</span></div>
+            <div class="phone-body">
+              <div class="m-card" style="padding:6px 8px;color:var(--muted);font-size:0.68rem;">Cari lokasi atau Kab/Kota Jateng...</div>
+              <div class="m-card" style="padding:0;overflow:hidden;">
+                <svg viewBox="0 0 250 140" style="display:block;width:100%;background:#e0f2fe;">
+                  <rect x="0" y="0" width="250" height="140" fill="#eef2f6"/>
+                  <path d="M0,45 L250,45 M0,95 L250,95 M70,0 L70,140 M175,0 L175,140" stroke="#cbd5e1" stroke-width="5"/>
+                  <path d="M88,92 L135,66 L176,48" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="5,4"/>
+                  <circle cx="88" cy="92" r="6" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                  <circle cx="176" cy="48" r="7" fill="#15803d" stroke="#fff" stroke-width="2"/>
+                  <circle cx="48" cy="42" r="5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                  <circle cx="210" cy="108" r="5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                  <rect x="122" y="18" width="114" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+                  <text x="128" y="32" font-size="8" font-weight="bold" fill="#15803d">Lap. Simpang Lima (1.2 km)</text>
+                </svg>
+              </div>
+              <div class="m-card" style="border-left:3px solid var(--safe);">
+                <div class="m-between"><strong>Lap. Pancasila Simpang Lima</strong><span class="m-tag green">1.2 km</span></div>
+                <div style="color:var(--muted);font-size:0.64rem;">Kota Semarang • Jalan kaki ±15 mnt</div>
+                <div style="color:var(--muted);font-size:0.63rem;margin-top:3px;">Kapasitas 5.000 • P3K, Air Bersih, Area Anak</div>
+              </div>
+              <div class="m-card">
+                <div class="m-between"><strong>Lap. Tri Lomba Juang</strong><span class="m-tag blue">1.6 km</span></div>
+                <div style="color:var(--muted);font-size:0.64rem;">Kota Semarang • Kapasitas 3.500</div>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span>Gempa</span><span class="act">Peta</span><span>Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-06: Panduan Mitigasi Gempa (UC-04) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-06 • UC-04 (Offline Ready)</div>
+            <h3>Panduan Mitigasi & Darurat</h3>
+            <p>Langkah terstruktur Sebelum/Saat/Setelah gempa, checklist kesiapsiagaan, & nomor 112 offline.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:46</span><span>Offline OK</span></div>
+            <div class="phone-header"><span>Panduan Mitigasi</span><span class="m-tag green">Offline</span></div>
+            <div class="phone-body">
+              <div class="m-row">
+                <span class="m-tag gray">Sebelum</span>
+                <span class="m-tag blue">Saat Gempa</span>
+                <span class="m-tag gray">Setelah</span>
+              </div>
+              <div class="m-card">
+                <span class="m-tag red" style="margin-bottom:4px;">Saat Gempa • Sekolah</span>
+                <strong style="display:block;margin-bottom:4px;">Prosedur Perlindungan Murid di Kelas</strong>
+                <div style="font-size:0.66rem;display:flex;flex-direction:column;gap:4px;">
+                  <div><strong>1.</strong> Guru beri aba-aba tenang: Merunduk & masuk kolong meja.</div>
+                  <div><strong>2.</strong> Lindungi kepala dengan tas/buku dan pegang kaki meja.</div>
+                  <div><strong>3.</strong> Dilarang berlari keluar sebelum guncangan berhenti.</div>
+                </div>
+                <div style="background:var(--subtle);border:1px solid var(--border);border-radius:5px;padding:6px;margin-top:6px;font-size:0.64rem;">
+                  <strong>Daftar Periksa:</strong><br/>
+                  [v] Aba-aba tenang diberikan guru<br/>
+                  [v] Pintu kelas tidak terkunci/terjepit
+                </div>
+              </div>
+              <div class="m-card">
+                <strong style="display:block;margin-bottom:5px;">Nomor Darurat Resmi (24 Jam)</strong>
+                <div class="m-between" style="padding:3px 0;border-bottom:1px solid var(--border);"><span>Darurat Nasional</span><strong>112</strong></div>
+                <div class="m-between" style="padding:3px 0;border-bottom:1px solid var(--border);"><span>Ambulans PSC</span><strong>119</strong></div>
+                <div class="m-between" style="padding:3px 0;"><span>BASARNAS / BPBD Jateng</span><strong>115</strong></div>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span>Gempa</span><span>Peta</span><span class="act">Mitigasi</span><span>Atur</span></div>
+          </div>
+        </div>
+
+        <!-- M-07: Materi Edukasi Ramah Anak (UC-05) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-07 • UC-05 (SKPL-F005)</div>
+            <h3>Materi Edukasi Ramah Anak</h3>
+            <p>Modul ajar PAUD/TK & SD dalam format cerita bergambar + audio, infografis, dan kuis simulasi.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:47</span><span>4G • 100%</span></div>
+            <div class="phone-header"><span>Edukasi Anak</span><span class="m-tag blue">PAUD / SD</span></div>
+            <div class="phone-body">
+              <div class="m-row">
+                <span class="m-tag blue">Semua</span>
+                <span class="m-tag gray">PAUD/TK</span>
+                <span class="m-tag gray">SD</span>
+              </div>
+              <div class="m-card">
+                <span class="m-tag blue">PAUD/TK • Komik/Cerita</span>
+                <strong style="display:block;margin:4px 0 3px;">Petualangan Bima & Rara: Jurus Kura-Kura</strong>
+                <svg viewBox="0 0 220 72" style="width:100%;border-radius:5px;background:#dbeafe;margin:4px 0;">
+                  <rect x="45" y="20" width="130" height="8" rx="3" fill="#92400e"/>
+                  <rect x="52" y="28" width="8" height="36" fill="#78350f"/>
+                  <rect x="160" y="28" width="8" height="36" fill="#78350f"/>
+                  <ellipse cx="110" cy="52" rx="26" ry="12" fill="#15803d"/>
+                  <text x="110" y="14" text-anchor="middle" font-size="8" font-weight="bold" fill="#0f4c81">MERUNDUK • BERLINDUNG • BERPEGANGAN</text>
+                </svg>
+                <div class="m-row"><span class="m-btn primary">Buka Cerita</span><span class="m-btn outline">Audio</span></div>
+              </div>
+              <div class="m-card">
+                <span class="m-tag green">SD • Infografis</span>
+                <strong style="display:block;margin:3px 0;">Kenali Skala Intensitas Gempa (MMI)</strong>
+                <div style="color:var(--muted);font-size:0.64rem;">Penjelasan sederhana skala MMI I sampai VII+</div>
+              </div>
+              <div class="m-card">
+                <span class="m-tag amber">SD • Kuis Simulasi</span>
+                <strong style="display:block;margin:3px 0;">Kuis Pahlawan Siaga Gempa (5 Soal)</strong>
+                <span class="m-btn primary" style="margin-top:5px;">Mulai Kuis Interaktif</span>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span>Gempa</span><span>Peta</span><span>Mitigasi</span><span class="act">Edukasi</span></div>
+          </div>
+        </div>
+
+        <!-- M-08: Konfirmasi Keselamatan Saya Aman (UC-07) -->
+        <div class="mockup-unit">
+          <div class="unit-caption">
+            <div class="unit-code">M-08 • UC-07 (Safety_Confirmation)</div>
+            <h3>Konfirmasi "Saya Aman"</h3>
+            <p>Kirim status selamat beserta koordinat GPS & catatan ke kontak darurat, mendukung Outbox Offline.</p>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><span>09:48</span><span>GPS Aktif</span></div>
+            <div class="phone-header"><span>Saya Aman</span><span class="m-tag green">Siap Kirim</span></div>
+            <div class="phone-body">
+              <div class="m-card" style="background:var(--safe-soft);border-color:#bbf7d0;text-align:center;">
+                <strong style="color:#14532d;display:block;">Kabar Keselamatan Instan</strong>
+                <div style="font-size:0.64rem;color:#166534;margin:3px 0 8px;">GPS: -6.9826, 110.4091 • Semarang</div>
+                <span class="m-btn safe">KIRIM STATUS "SAYA AMAN"</span>
+              </div>
+              <div class="m-card">
+                <strong style="display:block;margin-bottom:4px;">Catatan Singkat (Opsional)</strong>
+                <div style="border:1px solid #cbd5e1;border-radius:5px;padding:6px;font-size:0.65rem;color:var(--text);">
+                  Seluruh siswa kelas 4A aman di lapangan titik kumpul sekolah.
+                </div>
+              </div>
+              <div class="m-card">
+                <strong style="display:block;margin-bottom:4px;">Kontak Penerima Terpilih</strong>
+                <div style="font-size:0.66rem;">[v] Grup Wali Murid SDN Pleburan 01</div>
+                <div style="font-size:0.66rem;">[v] Ibu Siti (Keluarga)</div>
+              </div>
+              <div class="m-card" style="border-left:3px solid var(--safe);">
+                <div class="m-between"><strong>Status Terakhir</strong><span class="m-tag green">Terkirim</span></div>
+                <div style="color:var(--muted);font-size:0.63rem;">17 Des 2026, 09:48 WIB • 2 kontak</div>
+              </div>
+            </div>
+            <div class="phone-nav"><span>Beranda</span><span>Gempa</span><span>Peta</span><span>Edukasi</span><span class="act">Aman</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BAGIAN DESKTOP MOCKUP (2 LAYAR RESPONSIF) -->
+    <section id="desktopSection" class="page-break">
+      <div class="section-title"><span class="num">03</span> Mockup Antarmuka Desktop Responsif (Browser Modern — 2 Layar Utama)</div>
+      <div class="desktop-stack">
+
+        <!-- D-01: Desktop Info Gempa -->
+        <div class="mockup-unit" style="align-items:stretch;">
+          <div class="unit-caption">
+            <div class="unit-code">D-01 • Tampilan Desktop — Beranda & Informasi Gempa (UC-01)</div>
+            <h3>Tata Letak Desktop Responsif (Header Horizontal & 2 Kolom)</h3>
+            <p>Menyesuaikan layar komputer/laptop untuk pemantauan di ruang guru, kantor sekolah, maupun admin BMKG.</p>
+          </div>
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">https://siagagempa-jateng.id/info-gempa</div>
+            </div>
+            <div class="desk-nav">
+              <strong style="color:var(--primary);">SiagaGempa • Jawa Tengah</strong>
+              <div class="desk-links">
+                <span>Beranda</span>
+                <span class="act">Info Gempa</span>
+                <span>Titik Kumpul</span>
+                <span>Mitigasi</span>
+                <span>Edukasi Anak</span>
+                <span>Saya Aman</span>
+                <span>Pengaturan</span>
+              </div>
+              <span class="m-tag blue">Guru/Sekolah</span>
+            </div>
+            <div class="desk-body">
+              <div class="m-card" style="padding:12px;">
+                <div class="m-between" style="margin-bottom:8px;">
+                  <strong>Detail Gempa Terkini BMKG</strong>
+                  <span class="m-tag green">API Live • 280 ms</span>
+                </div>
+                <div class="m-row" style="margin-bottom:10px;">
+                  <div class="m-mag med"><span>MAG</span>5.1</div>
+                  <div>
+                    <strong>28 km Tenggara CILACAP-JATENG</strong>
+                    <div style="font-size:0.72rem;color:var(--muted);">17 Des 2026 • 16:42:18 WIB • Tidak berpotensi tsunami</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.74rem;margin-bottom:10px;">
+                  <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;">Kedalaman: <strong>18 km</strong></div>
+                  <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;">Koordinat: <strong>7.62 LS, 109.18 BT</strong></div>
+                </div>
+                <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;font-size:0.73rem;">
+                  <strong>Dirasakan (MMI):</strong> III-IV Cilacap, III Kebumen, III Purwokerto, II-III Semarang
+                </div>
+              </div>
+              <div class="m-card" style="padding:12px;">
+                <strong style="display:block;margin-bottom:8px;">Peta Titik Episenter (Leaflet / OpenStreetMap)</strong>
+                <svg viewBox="0 0 360 155" style="width:100%;border-radius:6px;background:#dbeafe;border:1px solid var(--border);">
+                  <path d="M0,70 Q110,48 210,64 T360,56 L360,155 L0,155 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+                  <circle cx="132" cy="108" r="34" fill="#ef4444" fill-opacity="0.2" stroke="#c62828"/>
+                  <circle cx="132" cy="108" r="7" fill="#c62828" stroke="#fff" stroke-width="2"/>
+                  <line x1="132" y1="108" x2="215" y2="62" stroke="#475569" stroke-dasharray="5,4" stroke-width="1.5"/>
+                  <circle cx="215" cy="62" r="6" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                  <text x="225" y="65" font-size="9.5" font-weight="bold" fill="#0f4c81">Posisi Anda (Semarang)</text>
+                  <text x="86" y="148" font-size="10" font-weight="bold" fill="#991b1b">Episenter M 5.1 (162 km)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-02: Desktop Peta Titik Kumpul -->
+        <div class="mockup-unit" style="align-items:stretch;">
+          <div class="unit-caption">
+            <div class="unit-code">D-02 • Tampilan Desktop — Peta GIS Titik Kumpul Aman (UC-03)</div>
+            <h3>Peta Interaktif 52 Titik Kumpul Aman Provinsi Jawa Tengah</h3>
+            <p>Menampilkan filter Kabupaten/Kota & kategori, peta Leaflet/OSM sebelah kiri, dan daftar titik terdekat di kanan.</p>
+          </div>
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="url-bar">https://siagagempa-jateng.id/titik-kumpul</div>
+            </div>
+            <div class="desk-nav">
+              <strong style="color:var(--primary);">SiagaGempa • Jawa Tengah</strong>
+              <div class="desk-links">
+                <span>Beranda</span>
+                <span>Info Gempa</span>
+                <span class="act">Titik Kumpul</span>
+                <span>Mitigasi</span>
+                <span>Edukasi Anak</span>
+                <span>Saya Aman</span>
+                <span>Pengaturan</span>
+              </div>
+              <span class="m-tag green">52 Titik Terverifikasi</span>
+            </div>
+            <div class="desk-body">
+              <div class="m-card" style="padding:12px;">
+                <div class="m-between" style="margin-bottom:8px;">
+                  <strong>Peta Evakuasi Wilayah Pilot Jawa Tengah</strong>
+                  <span class="m-tag blue">OpenStreetMap + Leaflet</span>
+                </div>
+                <svg viewBox="0 0 380 165" style="width:100%;border-radius:6px;background:#eef2f6;border:1px solid var(--border);">
+                  <path d="M0,55 L380,55 M0,115 L380,115 M95,0 L95,165 M235,0 L235,165" stroke="#cbd5e1" stroke-width="6"/>
+                  <path d="M120,115 L180,82 L242,58" fill="none" stroke="#15803d" stroke-width="3.5" stroke-dasharray="6,4"/>
+                  <circle cx="120" cy="115" r="7" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                  <circle cx="242" cy="58" r="8" fill="#15803d" stroke="#fff" stroke-width="2"/>
+                  <circle cx="65" cy="48" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                  <circle cx="315" cy="122" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                  <rect x="200" y="18" width="160" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
+                  <text x="210" y="34" font-size="9.5" font-weight="bold" fill="#15803d">Lap. Simpang Lima • 1.2 km (±15 mnt)</text>
+                </svg>
+              </div>
+              <div class="m-card" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+                <strong>Daftar Titik Kumpul Terdekat</strong>
+                <div style="padding:8px;border:1.5px solid var(--primary);background:var(--primary-soft);border-radius:6px;">
+                  <div class="m-between"><strong>Lapangan Pancasila Simpang Lima</strong><span class="m-tag green">1.2 km</span></div>
+                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Kapasitas 5.000 jiwa • P3K, Air Bersih</div>
+                </div>
+                <div style="padding:8px;border:1px solid var(--border);border-radius:6px;">
+                  <div class="m-between"><strong>Halaman Kampus UDINUS</strong><span class="m-tag green">0.2 km</span></div>
+                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Sekolah/Kampus • Kapasitas 1.500 jiwa</div>
+                </div>
+                <div style="padding:8px;border:1px solid var(--border);border-radius:6px;">
+                  <div class="m-between"><strong>Lapangan Tri Lomba Juang</strong><span class="m-tag blue">1.6 km</span></div>
+                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Stadion/Lapangan • Kapasitas 3.500 jiwa</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const mob = document.getElementById('mobileSection');
+    const desk = document.getElementById('desktopSection');
+    const btns = ['filterAll', 'filterMobile', 'filterDesktop'].map((id) => document.getElementById(id));
+
+    function setFilter(mode) {
+      btns.forEach((b) => b.classList.remove('active'));
+      if (mode === 'all') {
+        btns[0].classList.add('active');
+        mob.classList.remove('hidden-section');
+        desk.classList.remove('hidden-section');
+      } else if (mode === 'mobile') {
+        btns[1].classList.add('active');
+        mob.classList.remove('hidden-section');
+        desk.classList.add('hidden-section');
+      } else {
+        btns[2].classList.add('active');
+        mob.classList.add('hidden-section');
+        desk.classList.remove('hidden-section');
+      }
+    }
+
+    btns[0].onclick = () => setFilter('all');
+    btns[1].onclick = () => setFilter('mobile');
+    btns[2].onclick = () => setFilter('desktop');
+  </script>
+</body>
+</html>

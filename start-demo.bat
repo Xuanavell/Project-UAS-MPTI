@@ -11,10 +11,10 @@ echo.
 set PHP_BIN=php
 if exist "D:\php-8.5.8\php.exe" set PHP_BIN=D:\php-8.5.8\php.exe
 
-echo Menjalankan server lokal di http://localhost:8080 ...
+echo Menjalankan server lokal di http://localhost:8085 ...
 echo Tekan Ctrl+C untuk menghentikan server.
 echo.
 
-start "" http://localhost:8080
-"%PHP_BIN%" -S localhost:8080
+start "" http://localhost:8085
+"%PHP_BIN%" -S localhost:8085
 pause

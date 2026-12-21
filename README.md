@@ -9,10 +9,11 @@ Aplikasi demo **Progressive Web App (PWA) Sistem Informasi dan Peringatan Dini G
 ### Opsi 1 (Disarankan — Mendukung Live API BMKG & Service Worker PWA)
 1. Klik dua kali file **`start-demo.bat`**, atau jalankan perintah berikut di terminal pada folder proyek:
    ```powershell
-   php -S localhost:8080
+   php -S localhost:8085
    ```
 2. Buka browser modern (Chrome / Edge / Firefox) dan akses:
-   **http://localhost:8080**
+   - **Aplikasi Demo:** `http://localhost:8085`
+   - **Dokumen Mockup UI/UX (Siap Cetak / Simpan PDF untuk Dosen):** `http://localhost:8085/mockup.html`
 
 ### Opsi 2 (Tanpa Server)
 Langsung buka file `index.html` di browser. Data gempa otomatis menggunakan *Dataset Referensi BMKG (Cache Lokal)* apabila browser membatasi permintaan jaringan dari protokol `file://`.

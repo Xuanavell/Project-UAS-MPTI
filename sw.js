@@ -1,19 +1,21 @@
-// Service Worker — SiagaGempa Jateng (SKPL-SC-08)
-// Mendukung Mode Luring (Offline_Cached) untuk panduan mitigasi, kontak darurat, & aset utama
+// Service Worker — SiagaGempa Jateng v2 (SKPL-SC-08)
+// Strategi network-first agar pembaruan UI langsung tampil, dengan fallback cache penuh saat offline.
 
-const CACHE_NAME = 'siagagempa-jateng-v1';
+const CACHE_NAME = 'siagagempa-jateng-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
+  './mockup.html',
   './manifest.json',
   './assets/icon.svg',
   './css/styles.css',
+  './js/ui/icons.js',
   './js/data/bmkgFallbackData.js',
   './js/data/titikKumpulData.js',
   './js/data/mitigasiData.js',
   './js/data/edukasiData.js',
-  './js/entities/models.js',
   './js/storage/localDb.js',
+  './js/entities/models.js',
   './js/controllers/GempaController.js',
   './js/controllers/AlertController.js',
   './js/controllers/EvakuasiController.js',
@@ -44,34 +46,17 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Network-first untuk data BMKG agar selalu terbaru, fallback ke cache saat offline
-  if (req.url.includes('bmkg') || req.url.includes('api/')) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // Cache-first untuk aset aplikasi & panduan mitigasi offline
+  // Network-first: selalu ambil versi terbaru saat online, fallback ke cache lokal saat offline
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
 

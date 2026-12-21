@@ -138,12 +138,12 @@ window.MATERI_EDUKASI_DATA = [
     warnaTema: '#10b981',
     deskripsi: 'Infografis warna-warni yang mudah dicetak atau ditampilkan guru/orang tua untuk mengenalkan perlengkapan siaga bencana.',
     infografis: [
-      { ikon: '💧', judul: 'Air Minum & Biskuit', detail: 'Bekal tenaga saat berada di titik kumpul aman.' },
-      { ikon: '🔦', judul: 'Senter & Peluit', detail: 'Senter untuk penerangan, peluit untuk memanggil bantuan tanpa berteriak.' },
-      { ikon: '🩹', judul: 'Kotak P3K Mini', detail: 'Plester, antiseptik, dan obat pribadi anak.' },
-      { ikon: '🪪', judul: 'Kartu Nama & Nomor Orang Tua', detail: 'Tempel di dalam tas agar petugas mudah menghubungi keluarga.' },
-      { ikon: '😷', judul: 'Masker & Jas Hujan Ringan', detail: 'Melindungi dari debu reruntuhan dan hujan di lapangan terbuka.' },
-      { ikon: '🧸', judul: 'Satu Benda Penenang Kecil', detail: 'Bantu anak PAUD/TK tetap merasa aman dan tidak takut.' }
+      { ikon: 'droplet', judul: 'Air Minum & Biskuit', detail: 'Bekal tenaga saat berada di titik kumpul aman.' },
+      { ikon: 'sun', judul: 'Senter & Peluit', detail: 'Senter untuk penerangan, peluit untuk memanggil bantuan tanpa berteriak.' },
+      { ikon: 'heart', judul: 'Kotak P3K Mini', detail: 'Plester, antiseptik, dan obat pribadi anak.' },
+      { ikon: 'idCard', judul: 'Kartu Nama & Nomor Orang Tua', detail: 'Tempel di dalam tas agar petugas mudah menghubungi keluarga.' },
+      { ikon: 'shield', judul: 'Masker & Jas Hujan Ringan', detail: 'Melindungi dari debu reruntuhan dan hujan di lapangan terbuka.' },
+      { ikon: 'briefcase', judul: 'Perlengkapan Pribadi Anak', detail: 'Baju ganti ringan dan satu benda penenang untuk anak PAUD/TK.' }
     ]
   },
   {
@@ -155,10 +155,10 @@ window.MATERI_EDUKASI_DATA = [
     warnaTema: '#7c3aed',
     deskripsi: 'Mengenal arti skala MMI BMKG dari guncangan ringan hingga kuat dengan perumpamaan yang mudah dipahami siswa SD.',
     infografis: [
-      { ikon: '🟢', judul: 'MMI I – II (Sangat Ringan)', detail: 'Hampir tidak terasa atau hanya dirasakan sebagian orang saat duduk diam.' },
-      { ikon: '🟡', judul: 'MMI III – IV (Ringan – Sedang)', detail: 'Terasa di dalam rumah seperti truk besar melintas, jendela dan lampu gantung bergetar.' },
-      { ikon: '🟠', judul: 'MMI V – VI (Agak Kuat – Kuat)', detail: 'Dirasakan hampir semua orang, barang ringan jatuh, segera berlindung di kolong meja!' },
-      { ikon: '🔴', judul: 'MMI VII+ (Sangat Kuat)', detail: 'Sulit berdiri tegak, dinding bisa retak. Berlindung penuh lalu segera evakuasi ke titik kumpul!' }
+      { ikon: 'activity', level: 'low', judul: 'MMI I – II (Sangat Ringan)', detail: 'Hampir tidak terasa atau hanya dirasakan sebagian orang saat duduk diam.' },
+      { ikon: 'activity', level: 'med', judul: 'MMI III – IV (Ringan – Sedang)', detail: 'Terasa di dalam rumah seperti truk besar melintas, jendela dan lampu gantung bergetar.' },
+      { ikon: 'alertTriangle', level: 'warn', judul: 'MMI V – VI (Agak Kuat – Kuat)', detail: 'Dirasakan hampir semua orang, barang ringan jatuh, segera berlindung di kolong meja.' },
+      { ikon: 'alertTriangle', level: 'high', judul: 'MMI VII+ (Sangat Kuat)', detail: 'Sulit berdiri tegak, dinding bisa retak. Berlindung penuh lalu segera evakuasi ke titik kumpul.' }
     ]
   },
   {
