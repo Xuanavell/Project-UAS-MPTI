@@ -1866,13 +1866,13 @@
 
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker
-        .register('./sw.js?v=2')
+        .register('./sw.js?v=3')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     }
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k === 'siagagempa-jateng-v1').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'siagagempa-jateng-v3').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 

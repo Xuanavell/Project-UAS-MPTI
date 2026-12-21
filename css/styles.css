@@ -70,7 +70,84 @@ a {
   flex-shrink: 0;
 }
 
-/* ---------------- Header & Navigasi Atas ---------------- */
+/* ---------------- Layout Sidebar Kiri Putih & Header Atas ---------------- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.side-nav {
+  width: 232px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+}
+
+.side-brand {
+  padding: 4px 8px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.side-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.side-menu button:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.side-menu button.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.side-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 8px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.main-area {
+  margin-left: 232px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -82,12 +159,22 @@ a {
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
-  height: 62px;
+  padding: 0 24px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+}
+
+.mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-spacer {
+  flex: 1;
 }
 
 .brand-link {
@@ -111,6 +198,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -123,37 +211,6 @@ a {
 .brand-sub {
   font-size: 0.72rem;
   color: var(--text-muted);
-}
-
-.top-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.top-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 11px;
-  border-radius: 7px;
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 0.88rem;
-  transition: background 0.15s, color 0.15s;
-}
-
-.top-nav button:hover {
-  background: var(--surface-subtle);
-  color: var(--text);
-}
-
-.top-nav button.active {
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-weight: 600;
 }
 
 .header-actions {
@@ -930,8 +987,10 @@ a {
 }
 
 /* ---------------- Responsif ---------------- */
-@media (max-width: 960px) {
-  .top-nav { display: none; }
+@media (max-width: 900px) {
+  .side-nav { display: none; }
+  .main-area { margin-left: 0; }
+  .mobile-brand { display: flex; }
   .mobile-nav { display: flex; }
   body { padding-bottom: 66px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }

@@ -304,22 +304,59 @@
       font-family: monospace;
       font-size: 0.72rem;
     }
-    .desk-nav {
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--border);
+    .desk-shell {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      min-height: 220px;
+    }
+    .desk-side {
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      padding: 12px 9px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .desk-side .brand {
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0 6px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
       font-size: 0.78rem;
     }
-    .desk-links { display: flex; gap: 14px; color: var(--muted); }
-    .desk-links .act { color: var(--primary); font-weight: 700; }
-    .desk-body {
-      padding: 16px 18px;
+    .desk-side span {
+      padding: 5px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .desk-side span.act {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .desk-main {
+      display: flex;
+      flex-direction: column;
       background: #f5f7fa;
+    }
+    .desk-top {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+    }
+    .desk-body {
+      padding: 12px 14px;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 12px;
     }
 
     .hidden-section { display: none !important; }
@@ -749,7 +786,7 @@
         <div class="mockup-unit" style="align-items:stretch;">
           <div class="unit-caption">
             <div class="unit-code">D-01 • Tampilan Desktop — Beranda & Informasi Gempa (UC-01)</div>
-            <h3>Tata Letak Desktop Responsif (Header Horizontal & 2 Kolom)</h3>
+            <h3>Tata Letak Desktop Responsif (Sidebar Kiri Putih & 2 Kolom)</h3>
             <p>Menyesuaikan layar komputer/laptop untuk pemantauan di ruang guru, kantor sekolah, maupun admin BMKG.</p>
           </div>
           <div class="browser-frame">
@@ -757,9 +794,9 @@
               <div class="dots"><span></span><span></span><span></span></div>
               <div class="url-bar">https://siagagempa-jateng.id/info-gempa</div>
             </div>
-            <div class="desk-nav">
-              <strong style="color:var(--primary);">SiagaGempa • Jawa Tengah</strong>
-              <div class="desk-links">
+            <div class="desk-shell">
+              <div class="desk-side">
+                <div class="brand">SiagaGempa</div>
                 <span>Beranda</span>
                 <span class="act">Info Gempa</span>
                 <span>Titik Kumpul</span>
@@ -768,40 +805,45 @@
                 <span>Saya Aman</span>
                 <span>Pengaturan</span>
               </div>
-              <span class="m-tag blue">Guru/Sekolah</span>
-            </div>
-            <div class="desk-body">
-              <div class="m-card" style="padding:12px;">
-                <div class="m-between" style="margin-bottom:8px;">
-                  <strong>Detail Gempa Terkini BMKG</strong>
-                  <span class="m-tag green">API Live • 280 ms</span>
+              <div class="desk-main">
+                <div class="desk-top">
+                  <span class="m-tag blue">Guru/Sekolah</span>
+                  <span class="m-tag gray">Notifikasi</span>
                 </div>
-                <div class="m-row" style="margin-bottom:10px;">
-                  <div class="m-mag med"><span>MAG</span>5.1</div>
-                  <div>
-                    <strong>28 km Tenggara CILACAP-JATENG</strong>
-                    <div style="font-size:0.72rem;color:var(--muted);">17 Des 2026 • 16:42:18 WIB • Tidak berpotensi tsunami</div>
+                <div class="desk-body">
+                  <div class="m-card" style="padding:11px;">
+                    <div class="m-between" style="margin-bottom:8px;">
+                      <strong>Detail Gempa Terkini BMKG</strong>
+                      <span class="m-tag green">API Live • 280 ms</span>
+                    </div>
+                    <div class="m-row" style="margin-bottom:8px;">
+                      <div class="m-mag med"><span>MAG</span>5.1</div>
+                      <div>
+                        <strong>28 km Tenggara CILACAP-JATENG</strong>
+                        <div style="font-size:0.7rem;color:var(--muted);">17 Des 2026 • 16:42 WIB • Tidak tsunami</div>
+                      </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.71rem;margin-bottom:8px;">
+                      <div style="background:var(--subtle);padding:6px;border:1px solid var(--border);border-radius:5px;">Kedalaman: <strong>18 km</strong></div>
+                      <div style="background:var(--subtle);padding:6px;border:1px solid var(--border);border-radius:5px;">Koordinat: <strong>7.62 LS, 109.18 BT</strong></div>
+                    </div>
+                    <div style="background:var(--subtle);padding:6px;border:1px solid var(--border);border-radius:5px;font-size:0.7rem;">
+                      <strong>Dirasakan (MMI):</strong> III-IV Cilacap, III Kebumen, II-III Semarang
+                    </div>
+                  </div>
+                  <div class="m-card" style="padding:11px;">
+                    <strong style="display:block;margin-bottom:7px;">Peta Titik Episenter (Leaflet / OSM)</strong>
+                    <svg viewBox="0 0 360 155" style="width:100%;border-radius:6px;background:#dbeafe;border:1px solid var(--border);">
+                      <path d="M0,70 Q110,48 210,64 T360,56 L360,155 L0,155 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+                      <circle cx="132" cy="108" r="34" fill="#ef4444" fill-opacity="0.2" stroke="#c62828"/>
+                      <circle cx="132" cy="108" r="7" fill="#c62828" stroke="#fff" stroke-width="2"/>
+                      <line x1="132" y1="108" x2="215" y2="62" stroke="#475569" stroke-dasharray="5,4" stroke-width="1.5"/>
+                      <circle cx="215" cy="62" r="6" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                      <text x="225" y="65" font-size="9.5" font-weight="bold" fill="#0f4c81">Posisi Anda (Semarang)</text>
+                      <text x="86" y="148" font-size="10" font-weight="bold" fill="#991b1b">Episenter M 5.1 (162 km)</text>
+                    </svg>
                   </div>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.74rem;margin-bottom:10px;">
-                  <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;">Kedalaman: <strong>18 km</strong></div>
-                  <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;">Koordinat: <strong>7.62 LS, 109.18 BT</strong></div>
-                </div>
-                <div style="background:var(--subtle);padding:7px;border:1px solid var(--border);border-radius:6px;font-size:0.73rem;">
-                  <strong>Dirasakan (MMI):</strong> III-IV Cilacap, III Kebumen, III Purwokerto, II-III Semarang
-                </div>
-              </div>
-              <div class="m-card" style="padding:12px;">
-                <strong style="display:block;margin-bottom:8px;">Peta Titik Episenter (Leaflet / OpenStreetMap)</strong>
-                <svg viewBox="0 0 360 155" style="width:100%;border-radius:6px;background:#dbeafe;border:1px solid var(--border);">
-                  <path d="M0,70 Q110,48 210,64 T360,56 L360,155 L0,155 Z" fill="#e2e8f0" stroke="#94a3b8"/>
-                  <circle cx="132" cy="108" r="34" fill="#ef4444" fill-opacity="0.2" stroke="#c62828"/>
-                  <circle cx="132" cy="108" r="7" fill="#c62828" stroke="#fff" stroke-width="2"/>
-                  <line x1="132" y1="108" x2="215" y2="62" stroke="#475569" stroke-dasharray="5,4" stroke-width="1.5"/>
-                  <circle cx="215" cy="62" r="6" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
-                  <text x="225" y="65" font-size="9.5" font-weight="bold" fill="#0f4c81">Posisi Anda (Semarang)</text>
-                  <text x="86" y="148" font-size="10" font-weight="bold" fill="#991b1b">Episenter M 5.1 (162 km)</text>
-                </svg>
               </div>
             </div>
           </div>
@@ -819,9 +861,9 @@
               <div class="dots"><span></span><span></span><span></span></div>
               <div class="url-bar">https://siagagempa-jateng.id/titik-kumpul</div>
             </div>
-            <div class="desk-nav">
-              <strong style="color:var(--primary);">SiagaGempa • Jawa Tengah</strong>
-              <div class="desk-links">
+            <div class="desk-shell">
+              <div class="desk-side">
+                <div class="brand">SiagaGempa</div>
                 <span>Beranda</span>
                 <span>Info Gempa</span>
                 <span class="act">Titik Kumpul</span>
@@ -830,38 +872,43 @@
                 <span>Saya Aman</span>
                 <span>Pengaturan</span>
               </div>
-              <span class="m-tag green">52 Titik Terverifikasi</span>
-            </div>
-            <div class="desk-body">
-              <div class="m-card" style="padding:12px;">
-                <div class="m-between" style="margin-bottom:8px;">
-                  <strong>Peta Evakuasi Wilayah Pilot Jawa Tengah</strong>
-                  <span class="m-tag blue">OpenStreetMap + Leaflet</span>
+              <div class="desk-main">
+                <div class="desk-top">
+                  <span class="m-tag green">52 Titik Terverifikasi</span>
+                  <span class="m-tag blue">Guru/Sekolah</span>
                 </div>
-                <svg viewBox="0 0 380 165" style="width:100%;border-radius:6px;background:#eef2f6;border:1px solid var(--border);">
-                  <path d="M0,55 L380,55 M0,115 L380,115 M95,0 L95,165 M235,0 L235,165" stroke="#cbd5e1" stroke-width="6"/>
-                  <path d="M120,115 L180,82 L242,58" fill="none" stroke="#15803d" stroke-width="3.5" stroke-dasharray="6,4"/>
-                  <circle cx="120" cy="115" r="7" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
-                  <circle cx="242" cy="58" r="8" fill="#15803d" stroke="#fff" stroke-width="2"/>
-                  <circle cx="65" cy="48" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
-                  <circle cx="315" cy="122" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
-                  <rect x="200" y="18" width="160" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
-                  <text x="210" y="34" font-size="9.5" font-weight="bold" fill="#15803d">Lap. Simpang Lima • 1.2 km (±15 mnt)</text>
-                </svg>
-              </div>
-              <div class="m-card" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
-                <strong>Daftar Titik Kumpul Terdekat</strong>
-                <div style="padding:8px;border:1.5px solid var(--primary);background:var(--primary-soft);border-radius:6px;">
-                  <div class="m-between"><strong>Lapangan Pancasila Simpang Lima</strong><span class="m-tag green">1.2 km</span></div>
-                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Kapasitas 5.000 jiwa • P3K, Air Bersih</div>
-                </div>
-                <div style="padding:8px;border:1px solid var(--border);border-radius:6px;">
-                  <div class="m-between"><strong>Halaman Kampus UDINUS</strong><span class="m-tag green">0.2 km</span></div>
-                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Sekolah/Kampus • Kapasitas 1.500 jiwa</div>
-                </div>
-                <div style="padding:8px;border:1px solid var(--border);border-radius:6px;">
-                  <div class="m-between"><strong>Lapangan Tri Lomba Juang</strong><span class="m-tag blue">1.6 km</span></div>
-                  <div style="font-size:0.7rem;color:var(--muted);">Kota Semarang • Stadion/Lapangan • Kapasitas 3.500 jiwa</div>
+                <div class="desk-body">
+                  <div class="m-card" style="padding:11px;">
+                    <div class="m-between" style="margin-bottom:7px;">
+                      <strong>Peta Evakuasi Jawa Tengah</strong>
+                      <span class="m-tag blue">OSM + Leaflet</span>
+                    </div>
+                    <svg viewBox="0 0 380 165" style="width:100%;border-radius:6px;background:#eef2f6;border:1px solid var(--border);">
+                      <path d="M0,55 L380,55 M0,115 L380,115 M95,0 L95,165 M235,0 L235,165" stroke="#cbd5e1" stroke-width="6"/>
+                      <path d="M120,115 L180,82 L242,58" fill="none" stroke="#15803d" stroke-width="3.5" stroke-dasharray="6,4"/>
+                      <circle cx="120" cy="115" r="7" fill="#0f4c81" stroke="#fff" stroke-width="2"/>
+                      <circle cx="242" cy="58" r="8" fill="#15803d" stroke="#fff" stroke-width="2"/>
+                      <circle cx="65" cy="48" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                      <circle cx="315" cy="122" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+                      <rect x="195" y="18" width="168" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
+                      <text x="204" y="34" font-size="9.5" font-weight="bold" fill="#15803d">Lap. Simpang Lima • 1.2 km (±15 mnt)</text>
+                    </svg>
+                  </div>
+                  <div class="m-card" style="padding:11px;display:flex;flex-direction:column;gap:7px;">
+                    <strong>Daftar Titik Kumpul Terdekat</strong>
+                    <div style="padding:7px;border:1.5px solid var(--primary);background:var(--primary-soft);border-radius:6px;">
+                      <div class="m-between"><strong>Lapangan Simpang Lima</strong><span class="m-tag green">1.2 km</span></div>
+                      <div style="font-size:0.68rem;color:var(--muted);">Kota Semarang • Kapasitas 5.000 • P3K, Air Bersih</div>
+                    </div>
+                    <div style="padding:7px;border:1px solid var(--border);border-radius:6px;">
+                      <div class="m-between"><strong>Halaman Kampus UDINUS</strong><span class="m-tag green">0.2 km</span></div>
+                      <div style="font-size:0.68rem;color:var(--muted);">Kota Semarang • Sekolah/Kampus • Kapasitas 1.500</div>
+                    </div>
+                    <div style="padding:7px;border:1px solid var(--border);border-radius:6px;">
+                      <div class="m-between"><strong>Lapangan Tri Lomba Juang</strong><span class="m-tag blue">1.6 km</span></div>
+                      <div style="font-size:0.68rem;color:var(--muted);">Kota Semarang • Stadion/Lapangan • Kapasitas 3.500</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

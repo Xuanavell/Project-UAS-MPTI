@@ -10,13 +10,13 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/styles.css?v=2" />
+  <link rel="stylesheet" href="./css/styles.css?v=3" />
 </head>
 <body>
-  <!-- Header Atas Sederhana -->
-  <header class="site-header">
-    <div class="header-inner">
-      <button class="brand-link" id="brandHomeBtn" aria-label="Ke Beranda">
+  <div class="app-layout">
+    <!-- Sidebar Kiri Bersih & Rapi (Desktop) -->
+    <aside class="side-nav" aria-label="Navigasi Utama">
+      <button class="brand-link side-brand" id="brandHomeBtn" aria-label="Ke Beranda">
         <span class="brand-mark">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
@@ -28,77 +28,85 @@
         </span>
       </button>
 
-      <!-- Navigasi Desktop -->
-      <nav class="top-nav" id="desktopNav" aria-label="Navigasi Utama">
+      <nav class="side-menu" id="desktopNav">
         <button class="active" data-view="beranda">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
           <span>Beranda</span>
         </button>
         <button data-view="gempa">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           <span>Info Gempa</span>
         </button>
         <button data-view="peta">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>Titik Kumpul</span>
         </button>
         <button data-view="mitigasi">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Mitigasi</span>
         </button>
         <button data-view="edukasi">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span>Edukasi Anak</span>
         </button>
         <button data-view="aman">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           <span>Saya Aman</span>
         </button>
         <button data-view="mode">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Pengaturan</span>
         </button>
       </nav>
 
-      <!-- Aksi Kanan -->
-      <div class="header-actions">
-        <button class="mode-btn" id="topbarModeChip" title="Ganti Mode Pengguna">
-          <span id="topbarModeIcon"></span>
-          <span id="topbarModeLabel">Masyarakat Umum</span>
-        </button>
-        <button class="icon-btn" id="openNotifBtn" title="Riwayat Peringatan Gempa" aria-label="Notifikasi">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="badge-dot" id="notifBadgeCount" style="display:none">0</span>
-        </button>
+      <div class="side-footer">
+        <button class="link-btn" id="openSimulatorBtn">Simulasi Peringatan</button>
+        <a href="./mockup.html" target="_blank" class="link-btn">Lihat Mockup UI/UX</a>
+        <div class="small" style="margin-top:6px;">Kelompok 08 • TI UDINUS</div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- Banner Mode Luring -->
-  <div class="offline-bar hidden" id="offlineBanner">
-    <div class="offline-bar-inner">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-        <span><strong>Mode Luring Aktif:</strong> Koneksi terputus. Panduan mitigasi, nomor darurat, dan data gempa terakhir tetap tersedia dari penyimpanan lokal.</span>
+    <!-- Area Konten Utama -->
+    <div class="main-area">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="mobile-brand">
+            <span class="brand-mark" style="width:30px;height:30px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span class="brand-name" style="font-size:0.95rem;">SiagaGempa</span>
+          </div>
+
+          <div class="header-spacer"></div>
+
+          <div class="header-actions">
+            <button class="mode-btn" id="topbarModeChip" title="Ganti Mode Pengguna">
+              <span id="topbarModeIcon"></span>
+              <span id="topbarModeLabel">Masyarakat Umum</span>
+            </button>
+            <button class="icon-btn" id="openNotifBtn" title="Riwayat Peringatan Gempa" aria-label="Notifikasi">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="badge-dot" id="notifBadgeCount" style="display:none">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner Mode Luring -->
+      <div class="offline-bar hidden" id="offlineBanner">
+        <div class="offline-bar-inner">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            <span><strong>Mode Luring Aktif:</strong> Koneksi terputus. Panduan mitigasi, nomor darurat, dan data gempa terakhir tetap tersedia dari penyimpanan lokal.</span>
+          </div>
+          <button class="btn btn-sm btn-outline" id="restoreOnlineBtn">Pulihkan Online</button>
+        </div>
       </div>
-      <button class="btn btn-sm btn-outline" id="restoreOnlineBtn">Pulihkan Online</button>
+
+      <!-- Konten Halaman -->
+      <main class="page-container" id="appView"></main>
     </div>
   </div>
-
-  <!-- Konten Halaman -->
-  <main class="page-container" id="appView"></main>
-
-  <!-- Footer Sederhana -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>SiagaGempa Jawa Tengah • Sumber data terbuka: BMKG • Kelompok 08 TI UDINUS</div>
-      <div class="footer-links">
-        <button class="link-btn" id="openSimulatorBtn">Simulasi Peringatan</button>
-        <span>•</span>
-        <a href="./mockup.html" target="_blank" class="link-btn">Lihat Mockup UI/UX</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Navigasi Bawah Mobile -->
   <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi Mobile">
@@ -166,6 +174,6 @@
   <script src="./js/controllers/EdukasiController.js"></script>
   <script src="./js/controllers/ProfilController.js"></script>
   <script src="./js/controllers/SafetyController.js"></script>
-  <script src="./js/app.js?v=2"></script>
+  <script src="./js/app.js?v=3"></script>
 </body>
 </html>
