@@ -1674,9 +1674,16 @@
       </div>
     `;
 
-    document.getElementById('muteAlarmBtn').onclick = () => {
-      window.AlertController.hentikanAlarm();
-      showToast('Suara alarm dimatikan.', 'info');
+    const muteBtn = document.getElementById('muteAlarmBtn');
+    muteBtn.onclick = () => {
+      if (window.AlertController.sedangBerbunyi()) {
+        window.AlertController.hentikanAlarm();
+        muteBtn.innerHTML = `${ico('volume2', 14)} Bunyikan Alarm`;
+        showToast('Suara alarm dimatikan.', 'info');
+      } else {
+        window.AlertController.bunyikanAlarmDarurat();
+        muteBtn.innerHTML = `${ico('volumeX', 14)} Matikan Suara`;
+      }
     };
     document.getElementById('closeAlertBtn').onclick = () => {
       window.AlertController.tutupAlert();
