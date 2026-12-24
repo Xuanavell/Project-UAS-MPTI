@@ -2064,6 +2064,15 @@
       renderCurrentView();
     }
 
+    // Auto-detect lokasi pengguna di latar belakang (GPS perangkat -> fallback IP)
+    if (!isOfflineNow()) {
+      window.ProfilController.autoDeteksiLokasiAwal().then((res) => {
+        if (res && res.ok) {
+          renderCurrentView();
+        }
+      });
+    }
+
     appState.syncTimer = setInterval(async () => {
       if (!isOfflineNow() && appState.systemState === 'Idle_Monitoring') {
         await window.GempaController.getDaftarGempaTerkini(false);

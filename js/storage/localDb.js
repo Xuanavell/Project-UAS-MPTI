@@ -69,16 +69,18 @@ window.LocalDB = (() => {
   }
 
   function initDefaults() {
-    if (!get('pengguna')) {
+    const existingUser = get('pengguna');
+    if (!existingUser) {
       set('pengguna', {
         idPengguna: 'USR-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
         nama: 'Pengguna Siaga Jateng',
         email: 'pengguna@siagagempa.id',
         modePengguna: 'Masyarakat Umum', // 'Masyarakat Umum' | 'Guru/Sekolah' | 'Orang Tua'
         instansi: 'Kota Semarang, Jawa Tengah',
-        latitude: -6.9826, // Default: UDINUS Semarang
-        longitude: 110.4091,
-        lokasiLabel: 'Semarang Tengah, Jawa Tengah (GPS/Default)',
+        latitude: -6.9932, // Default netral: Pusat Kota Semarang
+        longitude: 110.4203,
+        lokasiLabel: 'Kota Semarang, Jawa Tengah',
+        lokasiManual: false,
         fcmToken: 'fcm-webpush-' + Math.random().toString(36).slice(2, 12),
         batasMagnitudo: 4.5,
         radiusKm: 250,
@@ -86,6 +88,15 @@ window.LocalDB = (() => {
         izinNotifikasi: true,
         sudahOnboarding: false
       });
+    } else if (
+      typeof existingUser.lokasiLabel === 'string' &&
+      (existingUser.lokasiLabel.toLowerCase().includes('udinus') || existingUser.lokasiLabel.includes('GPS/Default'))
+    ) {
+      existingUser.latitude = -6.9932;
+      existingUser.longitude = 110.4203;
+      existingUser.lokasiLabel = 'Kota Semarang, Jawa Tengah';
+      existingUser.lokasiManual = false;
+      set('pengguna', existingUser);
     }
 
     if (!get('kontakDarurat')) {
@@ -96,8 +107,19 @@ window.LocalDB = (() => {
       ]);
     }
 
-    if (!get('titikKumpul')) {
+    const existingTk = get('titikKumpul');
+    if (!existingTk) {
       set('titikKumpul', window.TITIK_KUMPUL_DEFAULT || []);
+    } else if (Array.isArray(existingTk)) {
+      let changed = false;
+      const cleaned = existingTk.map((t) => {
+        if (t && t.idTitik === 'TK-SMG-02' && String(t.namaLokasi || '').includes('UDINUS')) {
+          changed = true;
+          return { ...t, namaLokasi: 'Lapangan Imam Bonjol Semarang Tengah' };
+        }
+        return t;
+      });
+      if (changed) set('titikKumpul', cleaned);
     }
 
     if (!get('logNotifikasi')) {
