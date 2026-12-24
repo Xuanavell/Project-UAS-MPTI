@@ -1067,6 +1067,7 @@
     }
 
     if (modul.infografis) {
+      box.classList.add('modal-wide');
       const isMmi = modul.infografis.some((i) => !!i.level);
       const footerTip = isMmi
         ? 'Tips Keselamatan: Jika guncangan mencapai skala MMI V ke atas, segera lakukan Merunduk – Berlindung – Berpegangan (Drop–Cover–Hold On).'
@@ -1076,11 +1077,11 @@
         <div class="card-head">
           <div>
             <span class="tag tag-blue">${esc(modul.jenjangUsia)} • Infografis</span>
-            <h2 style="font-size:1.08rem;margin-top:4px;">${esc(modul.judulModul)}</h2>
+            <h2 style="font-size:1.1rem;margin-top:4px;">${esc(modul.judulModul)}</h2>
           </div>
           <button class="btn btn-sm btn-outline" id="closeEduModalBtn">${ico('x', 15)} Tutup</button>
         </div>
-        <p class="muted" style="margin-bottom:14px;">${esc(modul.deskripsi)}</p>
+        <p class="muted" style="margin-bottom:16px;">${esc(modul.deskripsi)}</p>
         <div class="infografis-grid">
           ${modul.infografis
             .map((item, idx) => {
@@ -1089,7 +1090,7 @@
               const labelAtas = isMmi ? `Tingkat ${idx + 1}` : `Perlengkapan 0${idx + 1}`;
               return `
                 <div class="infografis-item ${levelBorder}">
-                  <span class="icon-circle ${cls}" style="width:40px;height:40px;min-width:40px;">${ico(item.ikon || 'info', 19)}</span>
+                  <span class="infografis-icon ${cls}">${ico(item.ikon || 'info', 20)}</span>
                   <div class="infografis-content">
                     <div class="infografis-num">${labelAtas}</div>
                     <div class="infografis-title">${esc(item.judul)}</div>
@@ -1100,9 +1101,9 @@
             })
             .join('')}
         </div>
-        <div class="info-cell safety-note-box" style="margin-top:14px;">
-          <div class="k" style="color:var(--safe);font-weight:700;">Catatan Penting</div>
-          <div class="v" style="font-weight:500;font-size:0.84rem;">${esc(footerTip)}</div>
+        <div class="info-cell safety-note-box" style="margin-top:16px;padding:12px 14px;">
+          <div class="k" style="color:var(--safe);font-weight:700;margin-bottom:2px;">Catatan Penting</div>
+          <div class="v" style="font-weight:500;font-size:0.84rem;line-height:1.45;">${esc(footerTip)}</div>
         </div>
       `;
       document.getElementById('closeEduModalBtn').onclick = closeGeneralModal;
@@ -1665,6 +1666,7 @@
   // =========================================================================
   function closeGeneralModal() {
     window.EdukasiController.hentikanNarasiAudio();
+    document.getElementById('generalModalContent')?.classList.remove('modal-wide');
     document.getElementById('generalModal').classList.add('hidden');
   }
 
@@ -2037,6 +2039,12 @@
       } else if (screenParam === 'cerita') {
         navigateTo('edukasi');
         openEdukasiModal('EDU-01');
+      } else if (screenParam === 'infografis1') {
+        navigateTo('edukasi');
+        openEdukasiModal('EDU-03');
+      } else if (screenParam === 'infografis2') {
+        navigateTo('edukasi');
+        openEdukasiModal('EDU-04');
       } else {
         if (screenParam === 'aman' && window.SafetyController.getRiwayatLaporan().length === 0) {
           window.SafetyController.buatLaporanAman({
