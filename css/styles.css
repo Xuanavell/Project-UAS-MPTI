@@ -738,6 +738,35 @@ a {
   height: 430px;
 }
 
+/* Pin & Kontrol Peta Gaya Google Maps */
+.gmap-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.gmap-gps-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(26, 115, 232, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-control-layers {
+  border-radius: 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14) !important;
+  font-family: inherit !important;
+  font-size: 0.8rem !important;
+}
+
+html[data-theme="dark"] .leaflet-control-layers {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
 /* ---------------- Input & Filter ---------------- */
 .filter-row {
   display: flex;

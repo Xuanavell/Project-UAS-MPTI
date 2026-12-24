@@ -420,7 +420,10 @@
             </div>
 
             <div>
-              <div class="small" style="margin-bottom:6px;font-weight:600;">Peta Titik Episenter</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                <div class="small" style="font-weight:600;">Peta Titik Episenter (Google Maps)</div>
+                <a href="https://www.google.com/maps?q=${selected.episenterLat},${selected.episenterLng}" target="_blank" rel="noopener noreferrer" class="link-btn" style="font-size:0.78rem;">Buka di Google Maps ${ico('externalLink', 13)}</a>
+              </div>
               <div id="gempaMap" class="map-frame"></div>
             </div>
           </div>
@@ -472,6 +475,60 @@
     if (selected) initGempaLeafletMap(selected, user);
   }
 
+  function attachGoogleMapLayers(map) {
+    const gmapStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&hl=id&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+      attribution: '&copy; Google Maps'
+    });
+    const gmapHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&hl=id&x={x}&y={y}&z={z}', {
+      maxZoom: 20,
+      subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+      attribution: '&copy; Google Maps Satelit'
+    });
+    const osmFallback = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    });
+
+    gmapStreets.addTo(map);
+    L.control
+      .layers(
+        {
+          'Google Maps': gmapStreets,
+          'Satelit': gmapHybrid,
+          'OpenStreetMap': osmFallback
+        },
+        null,
+        { position: 'topright', collapsed: true }
+      )
+      .addTo(map);
+  }
+
+  function makePinIcon(fillColor, size = 30) {
+    const h = Math.round(size * 1.32);
+    return L.divIcon({
+      className: 'gmap-pin-wrap',
+      iconSize: [size, h],
+      iconAnchor: [size / 2, h],
+      popupAnchor: [0, -h + 4],
+      html: `<svg width="${size}" height="${h}" viewBox="0 0 28 37" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.32));">
+        <path d="M14 1C6.82 1 1 6.82 1 14c0 9.75 13 22 13 22s13-12.25 13-22C27 6.82 21.18 1 14 1z" fill="${fillColor}" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="14" cy="13.5" r="4.8" fill="#ffffff"/>
+      </svg>`
+    });
+  }
+
+  function makeGpsDotIcon() {
+    return L.divIcon({
+      className: 'gmap-pin-wrap',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+      popupAnchor: [0, -10],
+      html: '<div class="gmap-gps-dot"></div>'
+    });
+  }
+
   function initGempaLeafletMap(gempa, user) {
     const mapEl = document.getElementById('gempaMap');
     if (!mapEl) return;
@@ -483,35 +540,25 @@
     const map = L.map(mapEl).setView([gempa.episenterLat, gempa.episenterLng], 7);
     appState.leafletGempaMap = map;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap',
-      maxZoom: 18
-    }).addTo(map);
+    attachGoogleMapLayers(map);
 
     L.circle([gempa.episenterLat, gempa.episenterLng], {
-      color: '#c62828',
-      fillColor: '#ef4444',
-      fillOpacity: 0.2,
+      color: '#ea4335',
+      fillColor: '#ea4335',
+      fillOpacity: 0.16,
+      weight: 1.8,
       radius: Math.max(25000, gempa.magnitudo * 18000)
     }).addTo(map);
 
-    const epiMarker = L.circleMarker([gempa.episenterLat, gempa.episenterLng], {
-      radius: 9,
-      color: '#ffffff',
-      weight: 2.5,
-      fillColor: '#c62828',
-      fillOpacity: 1
+    const epiMarker = L.marker([gempa.episenterLat, gempa.episenterLng], {
+      icon: makePinIcon('#d93025', 30)
     })
       .addTo(map)
       .bindPopup(`<strong>Episenter M ${gempa.magnitudo.toFixed(1)}</strong><br/>${esc(gempa.wilayah)}`)
       .openPopup();
 
-    const userMarker = L.circleMarker([user.latitude, user.longitude], {
-      radius: 7,
-      color: '#ffffff',
-      weight: 2.5,
-      fillColor: '#0f4c81',
-      fillOpacity: 1
+    const userMarker = L.marker([user.latitude, user.longitude], {
+      icon: makeGpsDotIcon()
     })
       .addTo(map)
       .bindPopup(`<strong>Posisi Anda</strong><br/>${esc(user.lokasiLabel)}`);
@@ -521,7 +568,7 @@
         [gempa.episenterLat, gempa.episenterLng],
         [user.latitude, user.longitude]
       ],
-      { color: '#64748b', dashArray: '5, 5', weight: 1.8 }
+      { color: '#1a73e8', dashArray: '6, 6', weight: 2.5 }
     ).addTo(map);
 
     map.fitBounds(L.featureGroup([epiMarker, userMarker]).getBounds().pad(0.35));
@@ -574,8 +621,11 @@
                   </div>
                   <span class="tag tag-green">${selected.jarakKm} km • ±${selected.estimasiJalanMenit} mnt jalan</span>
                 </div>
-                <div class="small" style="margin-top:6px;">
-                  Kapasitas: ${selected.kapasitas.toLocaleString('id-ID')} jiwa • Fasilitas: ${esc(selected.fasilitas.join(', '))}
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                  <div class="small">
+                    Kapasitas: ${selected.kapasitas.toLocaleString('id-ID')} jiwa • Fasilitas: ${esc(selected.fasilitas.join(', '))}
+                  </div>
+                  <a href="https://www.google.com/maps/dir/?api=1&origin=${user.latitude},${user.longitude}&destination=${selected.latitude},${selected.longitude}&travelmode=walking" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">${ico('navigation', 14)} Buka Rute di Google Maps</a>
                 </div>
               </div>
             `
@@ -651,35 +701,27 @@
     }
 
     const center = selected ? [selected.latitude, selected.longitude] : [user.latitude, user.longitude];
-    const map = L.map(mapEl).setView(center, 11);
+    const map = L.map(mapEl).setView(center, 13);
     appState.leafletEvakMap = map;
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap',
-      maxZoom: 18
-    }).addTo(map);
+    attachGoogleMapLayers(map);
 
-    const userMarker = L.circleMarker([user.latitude, user.longitude], {
-      radius: 8,
-      color: '#ffffff',
-      weight: 2.5,
-      fillColor: '#0f4c81',
-      fillOpacity: 1
+    const userMarker = L.marker([user.latitude, user.longitude], {
+      icon: makeGpsDotIcon()
     })
       .addTo(map)
       .bindPopup(`<strong>Posisi Anda</strong><br/>${esc(user.lokasiLabel)}`);
 
     daftarTitik.forEach((tk) => {
       const isSel = selected && tk.idTitik === selected.idTitik;
-      const m = L.circleMarker([tk.latitude, tk.longitude], {
-        radius: isSel ? 9 : 6.5,
-        color: '#ffffff',
-        weight: 2,
-        fillColor: isSel ? '#15803d' : '#16a34a',
-        fillOpacity: 0.95
+      const m = L.marker([tk.latitude, tk.longitude], {
+        icon: makePinIcon(isSel ? '#188038' : '#34a853', isSel ? 32 : 23),
+        zIndexOffset: isSel ? 500 : 0
       }).addTo(map);
 
-      m.bindPopup(`<strong>${esc(tk.namaLokasi)}</strong><br/>${esc(tk.kabKota)}<br/>Jarak: ${tk.jarakKm} km (±${tk.estimasiJalanMenit} mnt jalan)`);
+      m.bindPopup(
+        `<strong>${esc(tk.namaLokasi)}</strong><br/>${esc(tk.kabKota)}<br/>Jarak: ${tk.jarakKm} km (±${tk.estimasiJalanMenit} mnt jalan)<br/><a href="https://www.google.com/maps/dir/?api=1&origin=${user.latitude},${user.longitude}&destination=${tk.latitude},${tk.longitude}&travelmode=walking" target="_blank" rel="noopener noreferrer">Buka Rute Google Maps</a>`
+      );
       m.on('click', () => {
         if (appState.selectedTitikId !== tk.idTitik) {
           appState.selectedTitikId = tk.idTitik;
@@ -690,19 +732,16 @@
     });
 
     if (selected) {
-      const midLat = (user.latitude + selected.latitude) / 2 + 0.002;
-      const midLng = (user.longitude + selected.longitude) / 2 - 0.002;
       const route = L.polyline(
         [
           [user.latitude, user.longitude],
-          [midLat, midLng],
           [selected.latitude, selected.longitude]
         ],
-        { color: '#15803d', weight: 3.5, dashArray: '6, 6' }
+        { color: '#1a73e8', weight: 4, opacity: 0.9, dashArray: '8, 6' }
       ).addTo(map);
-      map.fitBounds(route.getBounds().pad(0.35));
+      map.fitBounds(route.getBounds().pad(0.42));
     } else {
-      map.setView([user.latitude, user.longitude], 9);
+      map.setView([user.latitude, user.longitude], 10);
       userMarker.openPopup();
     }
   }
