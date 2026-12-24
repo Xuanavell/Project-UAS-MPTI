@@ -852,6 +852,62 @@ a {
   gap: 10px;
 }
 
+.infografis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.infografis-item {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+}
+
+.infografis-item.level-low { border-left: 4px solid var(--safe); }
+.infografis-item.level-med { border-left: 4px solid #eab308; }
+.infografis-item.level-warn { border-left: 4px solid #f97316; }
+.infografis-item.level-high { border-left: 4px solid var(--danger); }
+
+.infografis-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.infografis-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.infografis-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.infografis-desc {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .infografis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .story-box {
   max-width: 540px;
   margin: 0 auto 14px;
@@ -919,6 +975,8 @@ a {
 .icon-circle {
   width: 38px;
   height: 38px;
+  min-width: 38px;
+  flex-shrink: 0;
   border-radius: 8px;
   background: var(--primary-soft);
   color: var(--primary);

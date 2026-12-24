@@ -1067,6 +1067,11 @@
     }
 
     if (modul.infografis) {
+      const isMmi = modul.infografis.some((i) => !!i.level);
+      const footerTip = isMmi
+        ? 'Tips Keselamatan: Jika guncangan mencapai skala MMI V ke atas, segera lakukan Merunduk – Berlindung – Berpegangan (Drop–Cover–Hold On).'
+        : 'Tips Siaga: Periksa kelengkapan dan tanggal kedaluwarsa isi Tas Siaga Anak bersama keluarga setiap 6 bulan sekali.';
+
       box.innerHTML = `
         <div class="card-head">
           <div>
@@ -1076,21 +1081,28 @@
           <button class="btn btn-sm btn-outline" id="closeEduModalBtn">${ico('x', 15)} Tutup</button>
         </div>
         <p class="muted" style="margin-bottom:14px;">${esc(modul.deskripsi)}</p>
-        <div class="grid-2">
+        <div class="infografis-grid">
           ${modul.infografis
-            .map((item) => {
-              const cls = item.level === 'high' ? 'red' : item.level === 'warn' || item.level === 'med' ? 'amber' : 'green';
+            .map((item, idx) => {
+              const cls = item.level === 'high' ? 'red' : item.level === 'warn' || item.level === 'med' ? 'amber' : item.level === 'low' ? 'green' : '';
+              const levelBorder = item.level ? `level-${item.level}` : '';
+              const labelAtas = isMmi ? `Tingkat ${idx + 1}` : `Perlengkapan 0${idx + 1}`;
               return `
-                <div class="info-cell" style="display:flex;gap:11px;align-items:flex-start;">
-                  <span class="icon-circle ${item.level ? cls : ''}">${ico(item.ikon || 'info', 18)}</span>
-                  <div>
-                    <div style="font-weight:600;font-size:0.9rem;">${esc(item.judul)}</div>
-                    <div class="small" style="margin-top:2px;">${esc(item.detail)}</div>
+                <div class="infografis-item ${levelBorder}">
+                  <span class="icon-circle ${cls}" style="width:40px;height:40px;min-width:40px;">${ico(item.ikon || 'info', 19)}</span>
+                  <div class="infografis-content">
+                    <div class="infografis-num">${labelAtas}</div>
+                    <div class="infografis-title">${esc(item.judul)}</div>
+                    <div class="infografis-desc">${esc(item.detail)}</div>
                   </div>
                 </div>
               `;
             })
             .join('')}
+        </div>
+        <div class="info-cell safety-note-box" style="margin-top:14px;">
+          <div class="k" style="color:var(--safe);font-weight:700;">Catatan Penting</div>
+          <div class="v" style="font-weight:500;font-size:0.84rem;">${esc(footerTip)}</div>
         </div>
       `;
       document.getElementById('closeEduModalBtn').onclick = closeGeneralModal;
