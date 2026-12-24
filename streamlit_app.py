@@ -276,7 +276,7 @@ def generate_cheerful_narration_audio() -> dict[str, str]:
 
 
 @st.cache_data(show_spinner=False)
-def load_static_assets() -> tuple[str, str, str, str]:
+def load_static_assets(cache_bust: str) -> tuple[str, str, str, str]:
     """Memuat file HTML, CSS, JS, dan ikon SVG sekali dari disk."""
     index_html = _read_text("index.html")
     css_text = _read_text("css/styles.css")
@@ -309,7 +309,14 @@ def load_static_assets() -> tuple[str, str, str, str]:
 
 def build_app_html(bmkg_live: dict[str, Any], narasi_audio: dict[str, str]) -> str:
     """Merakit seluruh aplikasi PWA SiagaGempa menjadi satu dokumen HTML mandiri untuk Streamlit."""
-    body_html, css_text, js_bundle, icon_data_uri = load_static_assets()
+    mtime_key = str(
+        sum(
+            int((BASE_DIR / p).stat().st_mtime)
+            for p in ["index.html", "css/styles.css", *JS_LOAD_ORDER]
+            if (BASE_DIR / p).exists()
+        )
+    )
+    body_html, css_text, js_bundle, icon_data_uri = load_static_assets(mtime_key)
 
     if icon_data_uri:
         body_html = body_html.replace("./assets/icon.svg", icon_data_uri)

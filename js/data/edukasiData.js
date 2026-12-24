@@ -138,12 +138,12 @@ window.MATERI_EDUKASI_DATA = [
     warnaTema: '#10b981',
     deskripsi: 'Infografis warna-warni yang mudah dicetak atau ditampilkan guru/orang tua untuk mengenalkan perlengkapan siaga bencana.',
     infografis: [
-      { ikon: 'droplet', judul: 'Air Minum & Biskuit', detail: 'Bekal tenaga saat berada di titik kumpul aman.' },
-      { ikon: 'sun', judul: 'Senter & Peluit', detail: 'Senter untuk penerangan, peluit untuk memanggil bantuan tanpa berteriak.' },
-      { ikon: 'heart', judul: 'Kotak P3K Mini', detail: 'Plester, antiseptik, dan obat pribadi anak.' },
-      { ikon: 'idCard', judul: 'Kartu Nama & Nomor Orang Tua', detail: 'Tempel di dalam tas agar petugas mudah menghubungi keluarga.' },
-      { ikon: 'shield', judul: 'Masker & Jas Hujan Ringan', detail: 'Melindungi dari debu reruntuhan dan hujan di lapangan terbuka.' },
-      { ikon: 'briefcase', judul: 'Perlengkapan Pribadi Anak', detail: 'Baju ganti ringan dan satu benda penenang untuk anak PAUD/TK.' }
+      { ikon: 'droplet', judul: 'Air Minum & Biskuit', detail: 'Bekal air minum bersih dan makanan ringan sebagai sumber tenaga di titik kumpul.' },
+      { ikon: 'sun', judul: 'Senter & Peluit', detail: 'Senter untuk penerangan saat gelap dan peluit untuk memanggil bantuan tanpa berteriak.' },
+      { ikon: 'heart', judul: 'Kotak P3K Mini', detail: 'Berisi plester luka, cairan antiseptik, perban, serta obat pribadi anak.' },
+      { ikon: 'idCard', judul: 'Kartu Identitas Anak', detail: 'Berisi nama anak dan nomor telepon orang tua agar petugas mudah menghubungi keluarga.' },
+      { ikon: 'shield', judul: 'Masker & Jas Hujan', detail: 'Melindungi pernapasan dari debu reruntuhan serta menjaga tubuh saat hujan.' },
+      { ikon: 'briefcase', judul: 'Perlengkapan Pribadi', detail: 'Pakaian ganti ringan dan satu benda penenang agar anak tetap merasa nyaman.' }
     ]
   },
   {
