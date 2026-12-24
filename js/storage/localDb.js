@@ -7,6 +7,7 @@ window.LocalDB = (() => {
   const PREFIX = 'siagagempa_sc08_';
   const IDB_NAME = 'SiagaGempaJatengDB';
   const IDB_STORE = 'kv_store';
+  const memoryStore = {};
   let idbPromise = null;
 
   function openIDB() {
@@ -45,18 +46,23 @@ window.LocalDB = (() => {
   function get(key, fallback = null) {
     try {
       const raw = localStorage.getItem(PREFIX + key);
-      if (raw === null) return fallback;
-      return JSON.parse(raw);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        memoryStore[key] = parsed;
+        return parsed;
+      }
     } catch {
-      return fallback;
+      // Fallback ke memoryStore bila browser membatasi localStorage di dalam iframe
     }
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
   }
 
   function set(key, value) {
+    memoryStore[key] = value;
     try {
       localStorage.setItem(PREFIX + key, JSON.stringify(value));
     } catch {
-      // abaikan jika storage penuh
+      // abaikan jika storage dibatasi / penuh
     }
     mirrorToIDB(key, value);
     return value;

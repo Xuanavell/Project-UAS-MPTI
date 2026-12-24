@@ -1864,16 +1864,28 @@
   async function bootstrap() {
     applyUserModeHeader();
 
-    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    if (!window.__STREAMLIT_MODE__ && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker
         .register('./sw.js?v=3')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     }
-    if ('caches' in window) {
+    if (!window.__STREAMLIT_MODE__ && 'caches' in window) {
       caches.keys().then((keys) => {
         keys.filter((k) => k !== 'siagagempa-jateng-v3').forEach((k) => caches.delete(k));
       }).catch(() => {});
+    }
+    // Di Streamlit Cloud, tautan mockup.html dibuka lewat Blob URL agar tidak 404 di dalam iframe
+    if (window.__STREAMLIT_MODE__ && window.__STREAMLIT_MOCKUP_HTML__) {
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href="./mockup.html"]');
+        if (link) {
+          e.preventDefault();
+          const blob = new Blob([window.__STREAMLIT_MOCKUP_HTML__], { type: 'text/html;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(blob);
+          window.open(blobUrl, '_blank');
+        }
+      });
     }
 
     document.getElementById('brandHomeBtn')?.addEventListener('click', () => navigateTo('beranda'));
@@ -1902,6 +1914,45 @@
     });
 
     await window.GempaController.getDaftarGempaTerkini(isOfflineNow());
+
+    // Dukungan parameter ?screen=... untuk tangkapan mockup per layar UI
+    const screenParam = new URLSearchParams(window.location.search).get('screen');
+    if (screenParam) {
+      window.ProfilController.simpanModePengguna('Guru/Sekolah');
+      applyUserModeHeader();
+      setSystemState('Idle_Monitoring');
+
+      if (screenParam === 'onboarding') {
+        renderCurrentView();
+        openOnboardingModal();
+      } else if (screenParam === 'alert') {
+        renderCurrentView();
+        triggerEmergencyAlert({
+          magnitudo: 5.8,
+          kedalamanKm: 12,
+          lat: -7.08,
+          lng: 110.42,
+          wilayah: '14 km Selatan SEMARANG-JATENG',
+          dirasakan: 'IV-V Semarang, IV Ungaran, IV Demak, III-IV Salatiga'
+        });
+      } else if (screenParam === 'notif') {
+        renderCurrentView();
+        openNotifModal();
+      } else if (screenParam === 'cerita') {
+        navigateTo('edukasi');
+        openEdukasiModal('EDU-01');
+      } else {
+        if (screenParam === 'aman' && window.SafetyController.getRiwayatLaporan().length === 0) {
+          window.SafetyController.buatLaporanAman({
+            catatan: 'Seluruh siswa dan guru aman di titik kumpul sekolah.',
+            isSimulatedOffline: false
+          });
+        }
+        navigateTo(screenParam);
+      }
+      return;
+    }
+
     const user = window.ProfilController.getPengguna();
     if (!user.sudahOnboarding) {
       renderCurrentView();

@@ -15,7 +15,14 @@ Aplikasi demo **Progressive Web App (PWA) Sistem Informasi dan Peringatan Dini G
    - **Aplikasi Demo:** `http://localhost:8085`
    - **Dokumen Mockup UI/UX (Siap Cetak / Simpan PDF untuk Dosen):** `http://localhost:8085/mockup.html`
 
-### Opsi 2 (Tanpa Server)
+### Opsi 2 (Deploy Online ke Streamlit Community Cloud)
+1. Upload / push seluruh folder proyek ini ke repository **GitHub**.
+2. Buka **https://share.streamlit.io** lalu klik **Create app / New app**.
+3. Pilih repository GitHub dan branch Anda (mis. `main`), lalu isi:
+   - **Main file path:** `streamlit_app.py`
+4. Klik **Deploy**. Streamlit akan otomatis membaca `requirements.txt` dan `.streamlit/config.toml`, menarik data live BMKG dari sisi server Python (tanpa perlu PHP), dan menampilkan aplikasi secara penuh (*full-screen*).
+
+### Opsi 3 (Tanpa Server)
 Langsung buka file `index.html` di browser. Data gempa otomatis menggunakan *Dataset Referensi BMKG (Cache Lokal)* apabila browser membatasi permintaan jaringan dari protokol `file://`.
 
 ---

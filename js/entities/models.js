@@ -137,11 +137,19 @@ window.Models = (() => {
     statusIntegrasi: 'Siap',
 
     async fetchEndpoint(type) {
+      // Prioritas 0: Data live BMKG yang ditarik langsung oleh server Python Streamlit
+      if (window.__STREAMLIT_BMKG_LIVE__ && window.__STREAMLIT_BMKG_LIVE__[type]) {
+        return {
+          json: window.__STREAMLIT_BMKG_LIVE__[type],
+          sumber: 'API Resmi BMKG (Live via Streamlit)'
+        };
+      }
+
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 4500);
       try {
         // Prioritas 1: Proxy PHP lokal (bebas CORS ketika dijalankan via server PHP)
-        if (window.location.protocol.startsWith('http')) {
+        if (!window.__STREAMLIT_MODE__ && window.location.protocol.startsWith('http')) {
           const proxyRes = await fetch(`./api/bmkg.php?type=${type}`, { signal: controller.signal });
           if (proxyRes.ok) {
             const json = await proxyRes.json();

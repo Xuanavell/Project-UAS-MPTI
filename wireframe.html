@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe / Mockup Perancangan Antarmuka — SiagaGempa (SKPL-SC-08)</title>
+  <style>
+    /* Gaya Wireframe / Mockup Perancangan Murni (Low-Mid Fidelity Monokrom) */
+    :root {
+      --canvas: #ffffff;
+      --wire-bg: #f8fafc;
+      --wire-fill: #e2e8f0;
+      --wire-fill-dark: #cbd5e1;
+      --wire-border: #334155;
+      --wire-border-soft: #94a3b8;
+      --wire-ink: #0f172a;
+      --wire-muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, Roboto, Arial, sans-serif;
+      background: var(--canvas);
+      color: var(--wire-ink);
+      line-height: 1.45;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Label Atas Wireframe */
+    .wf-caption {
+      width: 100%;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px dashed var(--wire-border-soft);
+      padding-bottom: 6px;
+    }
+    .wf-caption .code {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--wire-muted);
+    }
+    .wf-caption .title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--wire-ink);
+    }
+
+    /* ============ FRAME WEB (BROWSER WIREFRAME) ============ */
+    .web-wrap {
+      width: 1120px;
+    }
+    .browser-frame {
+      width: 100%;
+      border: 2px solid var(--wire-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .browser-chrome {
+      background: var(--wire-fill);
+      border-bottom: 2px solid var(--wire-border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.8px solid var(--wire-border);
+      background: #ffffff;
+      display: inline-block;
+    }
+    .url-box {
+      flex: 1;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1.5px solid var(--wire-border-soft);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--wire-muted);
+    }
+    .web-shell {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      min-height: 615px;
+    }
+    .web-side {
+      border-right: 1.8px solid var(--wire-border);
+      background: var(--wire-bg);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .wf-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 6px 12px;
+      border-bottom: 1.5px solid var(--wire-border-soft);
+      margin-bottom: 8px;
+    }
+    .wf-logo-box {
+      width: 30px;
+      height: 30px;
+      border: 1.8px solid var(--wire-border);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .wf-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 5px;
+      border: 1.2px solid transparent;
+      font-size: 12.5px;
+      color: var(--wire-muted);
+    }
+    .wf-nav-item.active {
+      background: var(--wire-fill);
+      border-color: var(--wire-border);
+      color: var(--wire-ink);
+      font-weight: 700;
+    }
+    .wf-ico-sq {
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--wire-border);
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .web-main {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+    .web-topbar {
+      border-bottom: 1.5px solid var(--wire-border-soft);
+      padding: 9px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      font-size: 12px;
+    }
+    .web-content {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--wire-bg);
+      position: relative;
+    }
+
+    /* ============ FRAME MOBILE (SMARTPHONE WIREFRAME) ============ */
+    .mob-wrap {
+      width: 370px;
+    }
+    .phone-frame {
+      width: 100%;
+      border: 3px solid var(--wire-border);
+      border-radius: 28px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-notch {
+      background: var(--wire-fill);
+      border-bottom: 1.5px solid var(--wire-border);
+      padding: 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--wire-ink);
+    }
+    .phone-speaker {
+      width: 56px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--wire-border);
+    }
+    .phone-header {
+      padding: 9px 13px;
+      border-bottom: 1.5px solid var(--wire-border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    .phone-body {
+      padding: 11px;
+      background: var(--wire-bg);
+      min-height: 575px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      font-size: 12px;
+    }
+    .phone-bottom-nav {
+      border-top: 1.8px solid var(--wire-border);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--wire-muted);
+    }
+    .phone-bottom-nav .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .phone-bottom-nav .tab.active {
+      color: var(--wire-ink);
+      font-weight: 700;
+    }
+    .phone-bottom-nav .tab.active .wf-ico-sq {
+      background: var(--wire-border);
+    }
+
+    /* ============ KOMPONEN WIREFRAME STANDAR ============ */
+    .wf-box {
+      background: #ffffff;
+      border: 1.5px solid var(--wire-border);
+      border-radius: 6px;
+      padding: 11px 13px;
+    }
+    .wf-box.soft {
+      border-color: var(--wire-border-soft);
+    }
+    .wf-box.shaded {
+      background: var(--wire-fill);
+    }
+    .wf-box.dashed {
+      border-style: dashed;
+      background: var(--wire-bg);
+    }
+    .wf-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .wf-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .wf-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .wf-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .wf-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .wf-h1 { font-size: 16px; font-weight: 700; }
+    .wf-h2 { font-size: 13.5px; font-weight: 700; }
+    .wf-sub { font-size: 11.5px; color: var(--wire-muted); }
+    .wf-xs { font-size: 10.5px; color: var(--wire-muted); }
+
+    .wf-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1.3px solid var(--wire-border);
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+    .wf-pill.fill {
+      background: var(--wire-fill);
+    }
+    .wf-pill.dark {
+      background: var(--wire-border);
+      color: #ffffff;
+    }
+
+    .wf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border: 1.8px solid var(--wire-border);
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--wire-ink);
+    }
+    .wf-btn.dark {
+      background: var(--wire-border);
+      color: #ffffff;
+    }
+    .wf-btn.full { width: 100%; }
+
+    .wf-input {
+      border: 1.5px solid var(--wire-border-soft);
+      border-radius: 4px;
+      padding: 6px 9px;
+      background: #ffffff;
+      font-size: 11.5px;
+      color: var(--wire-muted);
+    }
+
+    /* Kotak Placeholder Silang [ X ] khas Wireframe untuk Peta & Gambar */
+    .wf-placeholder {
+      position: relative;
+      border: 1.8px solid var(--wire-border);
+      border-radius: 5px;
+      background: var(--wire-fill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+    .wf-placeholder svg.cross {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .wf-placeholder .ph-label {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 1.5px solid var(--wire-border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wire-ink);
+    }
+    .wf-placeholder .ph-sub {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.92);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      color: var(--wire-muted);
+      margin-top: 4px;
+    }
+
+    .wf-mag {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--wire-border);
+      background: var(--wire-fill);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .wf-mag span { font-size: 8.5px; font-weight: 700; }
+
+    /* Modal Backdrop Wireframe */
+    .wf-modal-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 10;
+    }
+    .wf-modal {
+      background: #ffffff;
+      border: 2.5px solid var(--wire-border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+    .wf-modal-head {
+      background: var(--wire-border);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wf-modal-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .wf-slider-track {
+      height: 6px;
+      border: 1.2px solid var(--wire-border);
+      border-radius: 3px;
+      background: var(--wire-fill);
+      position: relative;
+      margin: 6px 0 2px;
+    }
+    .wf-slider-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--wire-border);
+      position: absolute;
+      top: -4.5px;
+      left: 42%;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    const crossSvg = `<svg class="cross" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/><line x1="100" y1="0" x2="0" y2="100" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2"/></svg>`;
+
+    function placeholder(heightPx, label, sub = '') {
+      return `<div class="wf-placeholder" style="height:${heightPx}px;">${crossSvg}<div class="ph-label">[ ${label} ]</div>${sub ? `<div class="ph-sub">${sub}</div>` : ''}</div>`;
+    }
+
+    const NAV_ITEMS = [
+      { id: 'beranda', label: 'Beranda' },
+      { id: 'gempa', label: 'Info Gempa' },
+      { id: 'peta', label: 'Titik Kumpul' },
+      { id: 'mitigasi', label: 'Mitigasi' },
+      { id: 'edukasi', label: 'Edukasi Anak' },
+      { id: 'aman', label: 'Saya Aman' },
+      { id: 'mode', label: 'Pengaturan' }
+    ];
+
+    function renderWebShell({ code, title, url, activeNav, contentHtml, modalHtml = '' }) {
+      return `
+        <div class="web-wrap">
+          <div class="wf-caption">
+            <span class="title">Wireframe Web — ${title}</span>
+            <span class="code">${code} • SKPL-SC-08 Rev. B</span>
+          </div>
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <div class="url-box">${url}</div>
+            </div>
+            <div class="web-shell">
+              <aside class="web-side">
+                <div class="wf-brand">
+                  <div class="wf-logo-box">LOGO</div>
+                  <div>
+                    <div style="font-weight:700;font-size:13px;line-height:1.1;">SiagaGempa</div>
+                    <div class="wf-xs">Jawa Tengah • BMKG</div>
+                  </div>
+                </div>
+                ${NAV_ITEMS.map((n) => `
+                  <div class="wf-nav-item ${activeNav === n.id ? 'active' : ''}">
+                    <span class="wf-ico-sq"></span>
+                    <span>${n.label}</span>
+                  </div>
+                `).join('')}
+                <div style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--wire-border-soft);" class="wf-xs">
+                  [Link: Simulasi Peringatan]<br/>Kelompok 08 • TI UDINUS
+                </div>
+              </aside>
+              <div class="web-main">
+                <div class="web-topbar">
+                  <span class="wf-xs">Navigasi Aktif: <strong>${title}</strong></span>
+                  <div class="wf-row">
+                    <span class="wf-pill fill">[ Mode: Guru/Sekolah ]</span>
+                    <span class="wf-pill">[ Notifikasi (1) ]</span>
+                  </div>
+                </div>
+                <div class="web-content">
+                  ${contentHtml}
+                  ${modalHtml ? `<div class="wf-modal-bg">${modalHtml}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMobileShell({ code, title, headerTitle, headerBadge, activeTab, bodyHtml, modalHtml = '' }) {
+      const tabs = [
+        { id: 'beranda', label: 'Beranda' },
+        { id: 'gempa', label: 'Gempa' },
+        { id: 'peta', label: 'Peta' },
+        { id: 'mitigasi', label: 'Mitigasi' },
+        { id: 'mode', label: 'Lainnya' }
+      ];
+      return `
+        <div class="mob-wrap">
+          <div class="wf-caption" style="flex-direction:column;gap:2px;">
+            <span class="code">${code} • Wireframe Mobile (SKPL-SC-08)</span>
+            <span class="title" style="font-size:13.5px;">${title}</span>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <span>09:41</span>
+              <span class="phone-speaker"></span>
+              <span>GPS • 4G</span>
+            </div>
+            <div class="phone-header">
+              <span>${headerTitle}</span>
+              <span class="wf-pill fill">${headerBadge}</span>
+            </div>
+            <div class="phone-body">
+              ${bodyHtml}
+              ${modalHtml ? `<div class="wf-modal-bg">${modalHtml}</div>` : ''}
+            </div>
+            <div class="phone-bottom-nav">
+              ${tabs.map((t) => `
+                <div class="tab ${activeTab === t.id ? 'active' : ''}">
+                  <span class="wf-ico-sq"></span>
+                  <span>${t.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== DEFINISI 10 LAYAR WIREFRAME ====================
+    const SCREENS = {
+      '01': {
+        code: 'UC-06 / Init_Config',
+        title: 'Konfigurasi Awal & Pilih Mode Pengguna',
+        url: 'https://siagagempa-jateng.id/init-config',
+        nav: 'beranda',
+        tab: 'beranda',
+        webBody: `<div class="wf-box dashed" style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--wire-muted);">[ Latar Beranda Aplikasi — Menunggu Konfigurasi Awal ]</div>`,
+        webModal: `
+          <div class="wf-modal">
+            <div class="wf-modal-head"><span>Selamat Datang di SiagaGempa Jateng</span><span>Init_Config</span></div>
+            <div class="wf-modal-body">
+              <div class="wf-sub">Pilih mode penggunaan sesuai peran Anda untuk mempersonalisasi beranda & notifikasi:</div>
+              <div class="wf-grid-3">
+                <div class="wf-box soft">
+                  <div class="wf-ico-sq" style="margin-bottom:5px;"></div>
+                  <div class="wf-h2">Masyarakat Umum</div>
+                  <div class="wf-xs">Info gempa, peringatan dini, peta titik kumpul & mitigasi.</div>
+                </div>
+                <div class="wf-box shaded" style="border-width:2px;">
+                  <div class="wf-between"><span class="wf-ico-sq"></span><span class="wf-pill dark">Dipilih</span></div>
+                  <div class="wf-h2" style="margin-top:4px;">Guru / Sekolah</div>
+                  <div class="wf-xs">Evakuasi kelas SD, materi edukasi anak & kabar wali murid.</div>
+                </div>
+                <div class="wf-box soft">
+                  <div class="wf-ico-sq" style="margin-bottom:5px;"></div>
+                  <div class="wf-h2">Orang Tua</div>
+                  <div class="wf-xs">Pantau keselamatan keluarga, cerita anak & tombol Saya Aman.</div>
+                </div>
+              </div>
+              <div class="wf-box soft wf-between">
+                <div class="wf-xs"><strong>Izin Perangkat:</strong> Aktifkan Lokasi GPS & Notifikasi Web Push (FCM)</div>
+                <div class="wf-row"><span class="wf-btn">[ Aktifkan GPS ]</span><span class="wf-btn">[ Izin Notifikasi ]</span></div>
+              </div>
+              <span class="wf-btn dark full">Lanjutkan sebagai Guru / Sekolah</span>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-box soft">
+            <div class="wf-h2">Selamat Datang</div>
+            <div class="wf-xs">Pilih mode penggunaan untuk personalisasi fitur:</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-h2">Masyarakat Umum</div>
+            <div class="wf-xs">Info gempa, peringatan dini, peta titik kumpul & mitigasi.</div>
+          </div>
+          <div class="wf-box shaded" style="border-width:2px;">
+            <div class="wf-between"><span class="wf-h2">Guru / Sekolah</span><span class="wf-pill dark">Dipilih</span></div>
+            <div class="wf-xs">Evakuasi siswa SD, materi edukasi anak & kabar orang tua.</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-h2">Orang Tua</div>
+            <div class="wf-xs">Pantau keselamatan keluarga, edukasi anak & Saya Aman.</div>
+          </div>
+          <div class="wf-box dashed">
+            <div class="wf-between" style="margin-bottom:5px;"><span>[ ] Izin Akses Lokasi GPS</span><span class="wf-pill">Aktif</span></div>
+            <div class="wf-between"><span>[ ] Izin Web Push (FCM)</span><span class="wf-pill">Aktif</span></div>
+          </div>
+          <div style="margin-top:auto;"><span class="wf-btn dark full">Lanjutkan sebagai Guru/Sekolah</span></div>`
+      },
+
+      '02': {
+        code: 'UC-06 / Beranda',
+        title: 'Beranda Terpersonalisasi (Mode Guru/Sekolah)',
+        url: 'https://siagagempa-jateng.id/beranda',
+        nav: 'beranda',
+        tab: 'beranda',
+        webBody: `
+          <div class="wf-box wf-between">
+            <div>
+              <span class="wf-pill fill">Mode: Guru / Sekolah</span> <span class="wf-xs">Lokasi: [ GPS / Kota Semarang, Jawa Tengah ]</span>
+              <div class="wf-h1" style="margin-top:4px;">Beranda Guru & Sekolah</div>
+              <div class="wf-sub">Akses cepat prosedur evakuasi siswa, bahan ajar ramah anak, dan pelaporan keselamatan.</div>
+            </div>
+            <div class="wf-row"><span class="wf-btn dark">[ Tombol: Saya Aman ]</span><span class="wf-btn">[ Peta Evakuasi ]</span></div>
+          </div>
+          <div class="wf-box shaded wf-between">
+            <div class="wf-xs"><strong>Pintasan Khusus Guru / Sekolah:</strong> Persiapan kelas & koordinasi evakuasi</div>
+            <div class="wf-row"><span class="wf-btn">Bahan Ajar Anak</span><span class="wf-btn">Prosedur Kelas</span><span class="wf-btn">Kabari Orang Tua</span></div>
+          </div>
+          <div class="wf-grid-4">
+            <div class="wf-box soft"><div class="wf-xs">Gempa Terkini</div><div class="wf-h1">M X.X</div><div class="wf-xs">Jarak XX km</div></div>
+            <div class="wf-box soft"><div class="wf-xs">Titik Kumpul Jateng</div><div class="wf-h1">50+ Lokasi</div><div class="wf-xs">Terverifikasi</div></div>
+            <div class="wf-box soft"><div class="wf-xs">Filter Notifikasi</div><div class="wf-h1">M ≥ 4.5</div><div class="wf-xs">Radius 250 km</div></div>
+            <div class="wf-box soft"><div class="wf-xs">Status BMKG API</div><div class="wf-h1">Terhubung</div><div class="wf-xs">Cache Siap</div></div>
+          </div>
+          <div class="wf-grid-2">
+            <div class="wf-box">
+              <div class="wf-between" style="margin-bottom:8px;"><span class="wf-h2">Ringkasan Gempa Terkini (BMKG)</span><span class="wf-xs">[Lihat Semua →]</span></div>
+              <div class="wf-row"><div class="wf-mag"><span>MAG</span>5.1</div><div><div class="wf-h2">[ Wilayah Pusat Gempa ]</div><div class="wf-xs">Tanggal • Waktu WIB • Kedalaman XX km</div><div class="wf-xs">Status Tsunami • Skala Intensitas MMI</div></div></div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-between" style="margin-bottom:8px;"><span class="wf-h2">Titik Kumpul Aman Terdekat</span><span class="wf-xs">[Buka Peta →]</span></div>
+              <div class="wf-between"><strong>[ Nama Lokasi Titik Kumpul ]</strong><span class="wf-pill fill">X.X km</span></div>
+              <div class="wf-xs" style="margin-top:4px;">Alamat Lokasi • Estimasi Jalan Kaki ±XX menit • Kapasitas X.XXX jiwa</div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-box">
+            <span class="wf-pill fill">Guru / Sekolah</span>
+            <div class="wf-h2" style="margin-top:4px;">Beranda Guru & Sekolah</div>
+            <div class="wf-xs">Lokasi: [ Semarang, Jawa Tengah ]</div>
+            <div class="wf-grid-2" style="margin-top:8px;"><span class="wf-btn dark">Saya Aman</span><span class="wf-btn">Peta Evakuasi</span></div>
+          </div>
+          <div class="wf-box shaded">
+            <div class="wf-xs" style="font-weight:700;margin-bottom:5px;">Pintasan Khusus Guru/Sekolah</div>
+            <div class="wf-grid-2"><span class="wf-btn">Bahan Ajar Anak</span><span class="wf-btn">Prosedur Kelas</span></div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between" style="margin-bottom:6px;"><strong>Gempa Terkini BMKG</strong><span class="wf-xs">[Detail →]</span></div>
+            <div class="wf-row"><div class="wf-mag"><span>MAG</span>5.1</div><div><strong>[ Wilayah Gempa ]</strong><div class="wf-xs">Kedalaman XX km • Tidak Tsunami</div></div></div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between"><strong>Titik Kumpul Terdekat</strong><span class="wf-pill fill">X.X km</span></div>
+            <div class="wf-xs" style="margin-top:3px;">[ Nama Lapangan / Sekolah ] • ±XX mnt jalan kaki</div>
+          </div>
+          <div class="wf-grid-2">
+            <div class="wf-box soft"><div class="wf-xs">Titik Kumpul</div><strong>50+ Lokasi</strong></div>
+            <div class="wf-box soft"><div class="wf-xs">Batas Alert</div><strong>M ≥ 4.5</strong></div>
+          </div>`
+      },
+
+      '03': {
+        code: 'UC-01 / SKPL-F001',
+        title: 'Melihat Informasi Gempa & Riwayat BMKG',
+        url: 'https://siagagempa-jateng.id/info-gempa',
+        nav: 'gempa',
+        tab: 'gempa',
+        webBody: `
+          <div class="wf-between">
+            <div><div class="wf-h1">Informasi Gempa Bumi</div><div class="wf-xs">Sumber: API Data Terbuka BMKG • Sinkron Terakhir: [HH:MM WIB]</div></div>
+            <span class="wf-btn dark">[ Perbarui Data BMKG ]</span>
+          </div>
+          <div class="wf-box wf-grid-2">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-row"><div class="wf-mag"><span>MAG</span>X.X</div><div><div class="wf-h2">[ Wilayah Kejadian Gempa Terpilih ]</div><div class="wf-xs">[Tanggal] • [Jam WIB]</div></div></div>
+              <div class="wf-grid-2">
+                <div class="wf-box soft"><div class="wf-xs">Kedalaman</div><strong>XX km</strong></div>
+                <div class="wf-box soft"><div class="wf-xs">Koordinat Episenter</div><strong>X.XX LS, XXX.XX BT</strong></div>
+                <div class="wf-box soft"><div class="wf-xs">Jarak dari Anda</div><strong>XXX km</strong></div>
+                <div class="wf-box soft"><div class="wf-xs">Potensi Tsunami</div><strong>[Status Tsunami]</strong></div>
+              </div>
+              <div class="wf-box soft"><div class="wf-xs">Skala Intensitas Dirasakan (MMI)</div><div class="wf-sub">[ Daftar Kota & Skala MMI II–IV ]</div></div>
+            </div>
+            <div>
+              <div class="wf-xs" style="font-weight:700;margin-bottom:5px;">Peta Titik Episenter (Leaflet / OSM)</div>
+              ${placeholder(215, 'Peta Episenter Gempa & Posisi Pengguna', 'Marker Episenter + Radius Getaran + Garis Jarak')}
+            </div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-between" style="margin-bottom:8px;"><span class="wf-h2">Daftar Riwayat Kejadian Gempa</span><span class="wf-xs">Klik baris untuk lihat detail & peta</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="wf-box shaded wf-between"><span><strong>[M X.X]</strong> [ Wilayah Gempa 1 ] — [Tanggal & Kedalaman]</span><span class="wf-pill">XXX km</span></div>
+              <div class="wf-box soft wf-between"><span><strong>[M X.X]</strong> [ Wilayah Gempa 2 ] — [Tanggal & Kedalaman]</span><span class="wf-pill">XXX km</span></div>
+              <div class="wf-box soft wf-between"><span><strong>[M X.X]</strong> [ Wilayah Gempa 3 ] — [Tanggal & Kedalaman]</span><span class="wf-pill">XXX km</span></div>
+            </div>
+          </div>`,
+        mobBody: `
+          ${placeholder(140, 'Peta Titik Episenter (Leaflet/OSM)', 'Pin Episenter + Radius + Posisi GPS')}
+          <div class="wf-box">
+            <div class="wf-row" style="margin-bottom:7px;"><div class="wf-mag"><span>MAG</span>X.X</div><div><strong>[ Wilayah Pusat Gempa ]</strong><div class="wf-xs">[Tanggal] • [Waktu WIB]</div></div></div>
+            <div class="wf-grid-2" style="gap:6px;">
+              <div class="wf-box soft" style="padding:5px 7px;"><div class="wf-xs">Kedalaman</div><strong>XX km</strong></div>
+              <div class="wf-box soft" style="padding:5px 7px;"><div class="wf-xs">Koordinat</div><strong>X.XX LS</strong></div>
+              <div class="wf-box soft" style="padding:5px 7px;"><div class="wf-xs">Jarak</div><strong>XXX km</strong></div>
+              <div class="wf-box soft" style="padding:5px 7px;"><div class="wf-xs">Tsunami</div><strong>[Status]</strong></div>
+            </div>
+          </div>
+          <div class="wf-h2">Riwayat Gempa Terkini</div>
+          <div class="wf-box shaded wf-between" style="padding:7px 9px;"><span><strong>[M X.X]</strong> [ Wilayah Gempa 1 ]</span><span class="wf-pill">XXX km</span></div>
+          <div class="wf-box soft wf-between" style="padding:7px 9px;"><span><strong>[M X.X]</strong> [ Wilayah Gempa 2 ]</span><span class="wf-pill">XXX km</span></div>
+          <span class="wf-btn dark full">Perbarui Data BMKG</span>`
+      },
+
+      '04': {
+        code: 'UC-02 / Emergency_Alert',
+        title: 'Menerima Notifikasi Peringatan Dini Gempa',
+        url: 'https://siagagempa-jateng.id/emergency-alert',
+        nav: 'beranda',
+        tab: 'beranda',
+        webBody: `<div class="wf-box dashed" style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--wire-muted);">[ Layar Aplikasi Aktif di Latar Belakang — Terinterupsi Peringatan Darurat ]</div>`,
+        webModal: `
+          <div class="wf-modal" style="max-width:480px;">
+            <div class="wf-modal-head"><span>[!] PERINGATAN DINI GEMPA BUMI (BMKG)</span><span>ALARM AKTIF</span></div>
+            <div class="wf-modal-body">
+              <div class="wf-row">
+                <div class="wf-mag" style="width:54px;height:54px;font-size:16px;"><span>MAG</span>5.8</div>
+                <div>
+                  <div class="wf-h1">[ Lokasi Episenter Gempa Signifikan ]</div>
+                  <div class="wf-xs">[Tanggal & Jam WIB] • Kedalaman XX km</div>
+                  <div class="wf-sub"><strong>Jarak dari lokasi Anda: XX.X km (DALAM RADIUS DAMPAK)</strong></div>
+                </div>
+              </div>
+              <div class="wf-box shaded">
+                <div class="wf-h2" style="margin-bottom:4px;">Instruksi Tindakan Cepat ([Mode Pengguna])</div>
+                <div class="wf-xs">1. MERUNDUK (Drop) • 2. BERLINDUNG di bawah meja (Cover) • 3. BERPEGANGAN (Hold On) hingga guncangan berhenti.</div>
+              </div>
+              <div class="wf-grid-2">
+                <span class="wf-btn dark">[ Kirim "Saya Aman" ]</span>
+                <span class="wf-btn">[ Buka Peta Titik Kumpul ]</span>
+              </div>
+              <div class="wf-between">
+                <span class="wf-btn">[ Matikan Suara Alarm ]</span>
+                <span class="wf-btn">[ Tutup Peringatan ]</span>
+              </div>
+            </div>
+          </div>`,
+        mobBody: `<div class="wf-box dashed" style="flex:1;display:flex;align-items:center;justify-content:center;" class="wf-xs">[ Layar Utama di Latar Belakang ]</div>`,
+        mobModal: `
+          <div class="wf-modal">
+            <div class="wf-modal-head"><span>[!] PERINGATAN GEMPA</span><span>FCM</span></div>
+            <div class="wf-modal-body">
+              <div class="wf-row"><div class="wf-mag"><span>MAG</span>5.8</div><div><strong>[ Lokasi Gempa ]</strong><div class="wf-xs">Kedalaman XX km • Jarak XX km</div></div></div>
+              <div class="wf-box shaded">
+                <strong>Instruksi Cepat ([Mode]):</strong>
+                <div class="wf-xs">Merunduk (Drop) • Berlindung di kolong meja (Cover) • Berpegangan (Hold On).</div>
+              </div>
+              <span class="wf-btn dark full">Kirim Status "Saya Aman"</span>
+              <span class="wf-btn full">Buka Peta Titik Kumpul</span>
+              <div class="wf-grid-2"><span class="wf-btn">Matikan Suara</span><span class="wf-btn">Tutup</span></div>
+            </div>
+          </div>`
+      },
+
+      '05': {
+        code: 'UC-02 / LogNotifikasi',
+        title: 'Riwayat Notifikasi Peringatan Gempa',
+        url: 'https://siagagempa-jateng.id/notifikasi',
+        nav: 'beranda',
+        tab: 'beranda',
+        webBody: `<div class="wf-box dashed" style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--wire-muted);">[ Layar Utama di Latar Belakang ]</div>`,
+        webModal: `
+          <div class="wf-modal">
+            <div class="wf-modal-head"><span>Riwayat Notifikasi Peringatan (LogNotifikasiPengguna)</span><span>[ X ]</span></div>
+            <div class="wf-modal-body">
+              <div class="wf-box shaded">
+                <div class="wf-between"><strong>Peringatan Dini Gempa M 5.8</strong><span class="wf-pill dark">Baru</span></div>
+                <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] (XX km dari Anda) • Kedalaman XX km • [Waktu Kirim WIB]</div>
+              </div>
+              <div class="wf-box soft">
+                <div class="wf-between"><strong>Pembaruan Gempa Terkini M 5.1</strong><span class="wf-pill">Dibaca</span></div>
+                <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] • Dirasakan II-III MMI • [Waktu Kirim WIB]</div>
+              </div>
+              <div class="wf-box soft">
+                <div class="wf-between"><strong>Pembaruan Gempa Terkini M 5.4</strong><span class="wf-pill">Dibaca</span></div>
+                <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] • Terasa di wilayah selatan Jawa Tengah • [Waktu Kirim WIB]</div>
+              </div>
+              <div class="wf-box dashed wf-xs">Filter Aktif: Magnitudo ≥ M 4.5 • Radius Pantau 250 km • Kanal: Web Push FCM</div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-h2">Daftar Peringatan Masuk</div>
+          <div class="wf-box shaded" style="border-width:2px;">
+            <div class="wf-between"><strong>Peringatan M 5.8</strong><span class="wf-pill dark">Baru</span></div>
+            <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] • Jarak XX km • [Waktu WIB]</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between"><strong>Info Gempa M 5.1</strong><span class="wf-pill">Dibaca</span></div>
+            <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] • Dirasakan II-III MMI</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between"><strong>Info Gempa M 5.4</strong><span class="wf-pill">Dibaca</span></div>
+            <div class="wf-xs" style="margin-top:3px;">[ Wilayah Gempa ] • Selatan Jawa Tengah</div>
+          </div>
+          <div class="wf-box dashed" style="margin-top:auto;">
+            <div class="wf-xs"><strong>Status FCM Web Push:</strong> Aktif<br/>Filter: Magnitudo ≥ M 4.5 • Radius 250 km</div>
+          </div>`
+      },
+
+      '06': {
+        code: 'UC-03 / SKPL-F003',
+        title: 'Melihat Peta Titik Kumpul Aman (Jawa Tengah)',
+        url: 'https://siagagempa-jateng.id/titik-kumpul',
+        nav: 'peta',
+        tab: 'peta',
+        webBody: `
+          <div class="wf-between">
+            <div><div class="wf-h1">Peta Titik Kumpul Aman</div><div class="wf-xs">Wilayah Pilot Provinsi Jawa Tengah (50+ Lokasi Terverifikasi)</div></div>
+            <span class="wf-btn">[ Perbarui Lokasi GPS ]</span>
+          </div>
+          <div class="wf-box">
+            <div class="wf-row" style="margin-bottom:10px;">
+              <div class="wf-input" style="flex:1;">[ Input Pencarian: Cari nama lokasi, alamat, atau kota... ]</div>
+              <div class="wf-input" style="width:180px;">[ Dropdown: Kab/Kota ▾ ]</div>
+              <div class="wf-input" style="width:170px;">[ Dropdown: Kategori ▾ ]</div>
+            </div>
+            <div class="wf-grid-2" style="align-items:start;">
+              <div>
+                ${placeholder(295, 'Peta GIS Interaktif Titik Kumpul Aman (Leaflet + OSM)', 'Pin Posisi GPS Pengguna + 52 Marker Lokasi + Garis Rute Evakuasi')}
+                <div class="wf-box shaded" style="margin-top:8px;">
+                  <div class="wf-between"><strong>[ Detail Lokasi Terpilih ]</strong><span class="wf-pill dark">X.X km • ±XX mnt</span></div>
+                  <div class="wf-xs">Alamat Lengkap • Kapasitas X.XXX jiwa • Fasilitas: P3K, Air Bersih, Area Anak</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="wf-xs" style="font-weight:700;">Daftar Lokasi Terdekat (Diurutkan dari GPS)</div>
+                <div class="wf-box shaded" style="border-width:2px;"><div class="wf-between"><strong>[ Titik Kumpul #1 (Terpilih) ]</strong><span class="wf-pill">0.2 km</span></div><div class="wf-xs">Kab/Kota • Kategori • Jalan kaki ±X mnt • Kapasitas X.XXX</div></div>
+                <div class="wf-box soft"><div class="wf-between"><strong>[ Titik Kumpul #2 ]</strong><span class="wf-pill">1.2 km</span></div><div class="wf-xs">Kab/Kota • Kategori • Jalan kaki ±XX mnt • Kapasitas X.XXX</div></div>
+                <div class="wf-box soft"><div class="wf-between"><strong>[ Titik Kumpul #3 ]</strong><span class="wf-pill">1.6 km</span></div><div class="wf-xs">Kab/Kota • Kategori • Jalan kaki ±XX mnt • Kapasitas X.XXX</div></div>
+                <div class="wf-box soft"><div class="wf-between"><strong>[ Titik Kumpul #4 ]</strong><span class="wf-pill">2.0 km</span></div><div class="wf-xs">Kab/Kota • Kategori • Jalan kaki ±XX mnt • Kapasitas X.XXX</div></div>
+              </div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-input">[ Input: Cari lokasi atau Kab/Kota Jateng... ]</div>
+          <div class="wf-grid-2" style="gap:6px;">
+            <div class="wf-input">[ Kab/Kota ▾ ]</div>
+            <div class="wf-input">[ Kategori ▾ ]</div>
+          </div>
+          ${placeholder(210, 'Peta GIS Titik Kumpul (Leaflet/OSM)', 'Pin Pengguna + Marker + Garis Rute Evakuasi')}
+          <div class="wf-box shaded" style="border-width:2px;">
+            <div class="wf-between"><strong>[ Titik Kumpul Terdekat #1 ]</strong><span class="wf-pill dark">X.X km</span></div>
+            <div class="wf-xs">Alamat • Jalan kaki ±XX mnt • Kapasitas X.XXX jiwa</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between"><strong>[ Titik Kumpul Terdekat #2 ]</strong><span class="wf-pill">X.X km</span></div>
+            <div class="wf-xs">Kab/Kota • Kategori • Kapasitas X.XXX jiwa</div>
+          </div>`
+      },
+
+      '07': {
+        code: 'UC-04 / SKPL-F004 & N10',
+        title: 'Melihat Panduan Mitigasi Gempa (Akses Offline)',
+        url: 'https://siagagempa-jateng.id/mitigasi',
+        nav: 'mitigasi',
+        tab: 'mitigasi',
+        webBody: `
+          <div class="wf-between">
+            <div><div class="wf-h1">Panduan Mitigasi Gempa</div><div class="wf-xs">Prosedur keselamatan 3 fase — tersimpan pada cache Service Worker (akses offline)</div></div>
+            <span class="wf-pill fill">[ Tersedia Offline ]</span>
+          </div>
+          <div class="wf-box wf-between">
+            <div class="wf-row"><span class="wf-xs"><strong>Fase:</strong></span><span class="wf-pill">Semua</span><span class="wf-pill">Sebelum</span><span class="wf-pill dark">Saat Gempa</span><span class="wf-pill">Setelah</span></div>
+            <div class="wf-row"><span class="wf-xs"><strong>Lokasi:</strong></span><span class="wf-pill">Semua</span><span class="wf-pill">Rumah</span><span class="wf-pill dark">Sekolah</span><span class="wf-pill">Tempat Umum</span></div>
+          </div>
+          <div class="wf-grid-2">
+            <div class="wf-box">
+              <div class="wf-row" style="margin-bottom:6px;"><span class="wf-pill dark">Saat Gempa</span><span class="wf-pill">Sekolah</span></div>
+              <div class="wf-h2">Prosedur Perlindungan Murid di Kelas</div>
+              <div class="wf-xs" style="margin:6px 0;">
+                1. [ Langkah 1: Aba-aba tenang dari guru ]<br/>
+                2. [ Langkah 2: Merunduk & masuk kolong meja ]<br/>
+                3. [ Langkah 3: Lindungi kepala dengan tas/buku ]<br/>
+                4. [ Langkah 4: Tunggu hingga guncangan berhenti ]
+              </div>
+              <div class="wf-box dashed wf-xs"><strong>Daftar Periksa:</strong><br/>[x] Aba-aba tenang diberikan<br/>[x] Murid berlindung di bawah meja<br/>[ ] Pintu kelas terbuka aman</div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-row" style="margin-bottom:6px;"><span class="wf-pill">Setelah Gempa</span><span class="wf-pill">Sekolah</span></div>
+              <div class="wf-h2">Evakuasi Barisan Siswa (Prinsip 3T)</div>
+              <div class="wf-xs" style="margin:6px 0;">
+                1. [ Langkah 1: Keluar tertib (Tidak lari, dorong, kembali) ]<br/>
+                2. [ Langkah 2: Menuju titik kumpul aman sekolah ]<br/>
+                3. [ Langkah 3: Hitung ulang / absensi siswa ]<br/>
+                4. [ Langkah 4: Kirim kabar "Saya Aman" ke orang tua ]
+              </div>
+              <div class="wf-box dashed wf-xs"><strong>Daftar Periksa:</strong><br/>[x] Absensi siswa lengkap<br/>[ ] Kabar aman dikirim ke wali murid</div>
+            </div>
+          </div>
+          <div class="wf-box">
+            <div class="wf-h2" style="margin-bottom:8px;">Nomor Darurat Resmi (Tersedia Offline)</div>
+            <div class="wf-grid-4">
+              <div class="wf-box soft wf-between"><span>Darurat Nasional</span><strong>112</strong></div>
+              <div class="wf-box soft wf-between"><span>Ambulans PSC</span><strong>119</strong></div>
+              <div class="wf-box soft wf-between"><span>BASARNAS</span><strong>115</strong></div>
+              <div class="wf-box soft wf-between"><span>BPBD Jateng</span><strong>(024) 3519904</strong></div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-row"><span class="wf-pill">Sebelum</span><span class="wf-pill dark">Saat Gempa</span><span class="wf-pill">Setelah</span></div>
+          <div class="wf-row"><span class="wf-pill">Rumah</span><span class="wf-pill dark">Sekolah</span><span class="wf-pill">Tempat Umum</span></div>
+          <div class="wf-box">
+            <span class="wf-pill dark">Saat Gempa • Sekolah</span>
+            <div class="wf-h2" style="margin:5px 0;">Prosedur Perlindungan Murid</div>
+            <div class="wf-xs">1. Guru memberi aba-aba tenang.<br/>2. Siswa merunduk di kolong meja.<br/>3. Lindungi kepala & pegang kaki meja.</div>
+            <div class="wf-box dashed wf-xs" style="margin-top:7px;"><strong>Daftar Periksa:</strong><br/>[x] Aba-aba guru diberikan<br/>[x] Jalur pintu kelas terbuka</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-h2" style="margin-bottom:5px;">Nomor Darurat Resmi (Offline)</div>
+            <div class="wf-between" style="padding:3px 0;border-bottom:1px solid var(--wire-fill);"><span>Darurat Nasional</span><strong>112</strong></div>
+            <div class="wf-between" style="padding:3px 0;border-bottom:1px solid var(--wire-fill);"><span>Ambulans PSC</span><strong>119</strong></div>
+            <div class="wf-between" style="padding:3px 0;"><span>BASARNAS / BPBD</span><strong>115</strong></div>
+          </div>`
+      },
+
+      '08': {
+        code: 'UC-05 / SKPL-F005',
+        title: 'Melihat Materi Edukasi Ramah Anak',
+        url: 'https://siagagempa-jateng.id/edukasi-anak',
+        nav: 'edukasi',
+        tab: 'mode',
+        webBody: `
+          <div class="wf-between">
+            <div><div class="wf-h1">Materi Edukasi Ramah Anak</div><div class="wf-xs">Bahan ajar kebencanaan untuk Guru/Sekolah dan Orang Tua (PAUD/TK & SD)</div></div>
+            <span class="wf-pill fill">Skor Kuis: [ X / 5 ]</span>
+          </div>
+          <div class="wf-box wf-between">
+            <div class="wf-row"><span class="wf-xs"><strong>Jenjang:</strong></span><span class="wf-pill dark">Semua</span><span class="wf-pill">PAUD/TK</span><span class="wf-pill">SD</span></div>
+            <div class="wf-row"><span class="wf-xs"><strong>Media:</strong></span><span class="wf-pill dark">Semua</span><span class="wf-pill">Komik/Cerita</span><span class="wf-pill">Infografis</span><span class="wf-pill">Kuis Simulasi</span></div>
+          </div>
+          <div class="wf-grid-2">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-box shaded" style="border-width:2px;">
+                <div class="wf-between"><span class="wf-pill">PAUD/TK • Komik/Cerita</span><span class="wf-xs">4 mnt</span></div>
+                <div class="wf-h2" style="margin:4px 0;">Petualangan Bima & Rara: Jurus Kura-Kura</div>
+                <div class="wf-xs" style="margin-bottom:7px;">Cerita bergambar + narasi audio ramah anak.</div>
+                <div class="wf-row"><span class="wf-btn dark">Buka Materi</span><span class="wf-btn">Simpan Offline</span></div>
+              </div>
+              <div class="wf-box soft">
+                <div class="wf-between"><span class="wf-pill">SD • Infografis</span><span class="wf-xs">4 mnt</span></div>
+                <div class="wf-h2" style="margin:4px 0;">Kenali Skala Intensitas Gempa (MMI)</div>
+                <div class="wf-row" style="margin-top:6px;"><span class="wf-btn">Buka Materi</span><span class="wf-btn">Simpan</span></div>
+              </div>
+              <div class="wf-box soft">
+                <div class="wf-between"><span class="wf-pill">SD • Kuis Simulasi</span><span class="wf-xs">5 mnt</span></div>
+                <div class="wf-h2" style="margin:4px 0;">Kuis Simulasi Pahlawan Siaga Gempa (5 Soal)</div>
+                <div class="wf-row" style="margin-top:6px;"><span class="wf-btn dark">Mulai Kuis</span></div>
+              </div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-between" style="margin-bottom:7px;"><span class="wf-h2">Pratinjau Pembaca Materi (Modal)</span><span class="wf-pill">Hal 1 / 3</span></div>
+              ${placeholder(155, 'Ilustrasi Visual Cerita Bergambar Anak', 'Animasi / SVG Edukasi Merunduk-Berlindung-Berpegangan')}
+              <div class="wf-h2" style="margin-top:8px;">[ Judul Halaman Cerita ]</div>
+              <div class="wf-xs" style="margin:3px 0 7px;">[ Paragraf narasi ramah anak dengan bahasa sederhana untuk dibacakan guru/orang tua... ]</div>
+              <div class="wf-box dashed wf-xs" style="margin-bottom:8px;"><strong>Pesan Keselamatan:</strong> [ Poin kunci perlindungan diri anak ]</div>
+              <div class="wf-between"><span class="wf-btn">[ Bacakan Narasi Audio ]</span><div class="wf-row"><span class="wf-btn">← Seb.</span><span class="wf-btn dark">Lanjut →</span></div></div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-row"><span class="wf-pill dark">Semua</span><span class="wf-pill">PAUD/TK</span><span class="wf-pill">SD</span></div>
+          <div class="wf-box">
+            <span class="wf-pill fill">PAUD/TK • Komik/Cerita</span>
+            <div class="wf-h2" style="margin:4px 0 6px;">Jurus Kura-Kura Saat Gempa</div>
+            ${placeholder(115, 'Ilustrasi Cerita Bergambar Anak', 'Slide 1 / 3')}
+            <div class="wf-xs" style="margin:6px 0;">[ Teks narasi ramah anak + tombol narasi suara Bahasa Indonesia ]</div>
+            <div class="wf-grid-2"><span class="wf-btn">Narasi Audio</span><span class="wf-btn dark">Lanjut →</span></div>
+          </div>
+          <div class="wf-box soft">
+            <span class="wf-pill">SD • Infografis</span>
+            <div class="wf-h2" style="margin-top:4px;">Skala Intensitas Gempa (MMI)</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between"><span class="wf-pill">SD • Kuis Simulasi</span><span class="wf-btn dark" style="padding:3px 9px;">Mulai</span></div>
+            <div class="wf-h2" style="margin-top:4px;">Kuis Pahlawan Siaga (5 Soal)</div>
+          </div>`
+      },
+
+      '09': {
+        code: 'UC-07 / SKPL-F007',
+        title: 'Mengirim Konfirmasi Keselamatan ("Saya Aman")',
+        url: 'https://siagagempa-jateng.id/saya-aman',
+        nav: 'aman',
+        tab: 'mode',
+        webBody: `
+          <div class="wf-h1">Konfirmasi Keselamatan ("Saya Aman")</div>
+          <div class="wf-box shaded wf-between">
+            <div>
+              <div class="wf-h2">Kirim Kabar Keselamatan Cepat</div>
+              <div class="wf-xs">Pelapor: [ Nama Pengguna (Mode) ] • Koordinat GPS: [ -6.9826, 110.4091 ]</div>
+            </div>
+            <span class="wf-btn dark" style="padding:9px 18px;">[ TOMBOL: KIRIM "SAYA AMAN" ]</span>
+          </div>
+          <div class="wf-grid-2">
+            <div class="wf-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-between"><span class="wf-h2">Detail Pesan & Kontak Darurat</span><span class="wf-btn">[ Perbarui GPS ]</span></div>
+              <div class="wf-xs">Catatan Kondisi Singkat (Opsional):</div>
+              <div class="wf-row"><span class="wf-pill">[Preset 1]</span><span class="wf-pill">[Preset 2]</span><span class="wf-pill">[Preset 3]</span></div>
+              <div class="wf-input" style="height:56px;">[ Textarea: Tulis kondisi singkat atau lokasi titik kumpul... ]</div>
+              <div class="wf-xs"><strong>Pilih Kontak Penerima:</strong></div>
+              <div class="wf-box soft wf-xs">[x] Ibu Siti (Keluarga) — 0812-XXXX-XXXX</div>
+              <div class="wf-box soft wf-xs">[x] Wali Kelas / Grup Sekolah — 0856-XXXX-XXXX</div>
+              <span class="wf-btn dark full">Kirim Konfirmasi Keselamatan</span>
+            </div>
+            <div class="wf-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-between"><span class="wf-h2">Riwayat Pelaporan & Outbox Offline</span><span class="wf-pill fill">Tersinkron</span></div>
+              <div class="wf-box soft">
+                <div class="wf-between"><strong>Saya Aman — [Nama]</strong><span class="wf-pill dark">Terkirim</span></div>
+                <div class="wf-xs" style="margin:3px 0;">"[ Catatan kondisi pelapor ]"</div>
+                <div class="wf-xs">[Timestamp WIB] • GPS: [-6.98, 110.40] • 2 penerima</div>
+              </div>
+              <div class="wf-box dashed">
+                <div class="wf-between"><strong>Saya Aman — [Mode Luring]</strong><span class="wf-pill fill">Outbox Offline</span></div>
+                <div class="wf-xs" style="margin:3px 0;">Disimpan lokal saat koneksi terputus, otomatis dikirim saat jaringan pulih.</div>
+                <span class="wf-btn" style="margin-top:4px;">[ Sinkronkan Antrean Outbox ]</span>
+              </div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-box shaded" style="text-align:center;">
+            <div class="wf-h2">Konfirmasi Keselamatan</div>
+            <div class="wf-xs" style="margin:2px 0 8px;">GPS: [ -6.9826, 110.4091 ] • Semarang</div>
+            <span class="wf-btn dark full">KIRIM STATUS "SAYA AMAN"</span>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-xs" style="font-weight:700;margin-bottom:4px;">Catatan Singkat (Opsional)</div>
+            <div class="wf-input" style="height:46px;">[ Input teks kondisi singkat... ]</div>
+          </div>
+          <div class="wf-box soft">
+            <div class="wf-between" style="margin-bottom:4px;"><strong>Kontak Penerima</strong><span class="wf-xs">[+ Tambah]</span></div>
+            <div class="wf-xs">[x] Kontak Keluarga (0812-XXXX)<br/>[x] Grup Sekolah / Wali Murid</div>
+          </div>
+          <div class="wf-box dashed">
+            <div class="wf-between"><strong>Riwayat Terakhir</strong><span class="wf-pill fill">Terkirim / Outbox</span></div>
+            <div class="wf-xs" style="margin-top:3px;">[Waktu WIB] • Koordinat GPS tersimpan</div>
+          </div>`
+      },
+
+      '10': {
+        code: 'UC-06 / Pengaturan & Admin',
+        title: 'Pengaturan Mode, Preferensi Notifikasi & Admin',
+        url: 'https://siagagempa-jateng.id/pengaturan',
+        nav: 'mode',
+        tab: 'mode',
+        webBody: `
+          <div class="wf-h1">Mode Pengguna & Pengaturan</div>
+          <div class="wf-box">
+            <div class="wf-between" style="margin-bottom:8px;"><span class="wf-h2">Pilih Mode Pengguna</span><span class="wf-pill fill">Aktif: Guru/Sekolah</span></div>
+            <div class="wf-grid-3">
+              <div class="wf-box soft"><strong>Masyarakat Umum</strong><div class="wf-xs">Info gempa, peringatan, peta, mitigasi.</div></div>
+              <div class="wf-box shaded" style="border-width:2px;"><div class="wf-between"><strong>Guru / Sekolah</strong><span class="wf-pill dark">Aktif</span></div><div class="wf-xs">Evakuasi kelas, bahan ajar anak, kabar wali murid.</div></div>
+              <div class="wf-box soft"><strong>Orang Tua</strong><div class="wf-xs">Kabar keluarga, kontak darurat, cerita anak.</div></div>
+            </div>
+          </div>
+          <div class="wf-grid-2">
+            <div class="wf-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-h2">Lokasi & Preferensi Notifikasi (FCM)</div>
+              <div class="wf-input">[ Input: Nama Pengguna / Instansi ]</div>
+              <div class="wf-row"><div class="wf-input" style="flex:1;">[ Dropdown: Kota/Kab Jawa Tengah ▾ ]</div><span class="wf-btn">[ GPS ]</span></div>
+              <div>
+                <div class="wf-between wf-xs"><span>Batas Minimum Magnitudo</span><strong>M 4.5</strong></div>
+                <div class="wf-slider-track"><div class="wf-slider-thumb"></div></div>
+              </div>
+              <div>
+                <div class="wf-between wf-xs"><span>Radius Peringatan Dini</span><strong>250 km</strong></div>
+                <div class="wf-slider-track"><div class="wf-slider-thumb" style="left:52%;"></div></div>
+              </div>
+              <div class="wf-row"><span class="wf-btn dark">Simpan Pengaturan</span><span class="wf-btn">Izin Web Push</span></div>
+            </div>
+            <div class="wf-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wf-h2">Kelola Data Titik Kumpul (Admin / BMKG)</div>
+              <div class="wf-xs">Manajemen lokasi titik kumpul aman terverifikasi wilayah pilot Jawa Tengah & monitoring integrasi API BMKG.</div>
+              <span class="wf-btn full">[ Kelola 50+ Titik Kumpul Jawa Tengah ]</span>
+              <span class="wf-btn full">[ Simulasi Peringatan & Mode Offline ]</span>
+              <div class="wf-box dashed wf-xs" style="margin-top:auto;">Status Sistem: Idle_Monitoring • Integrasi BMKG: Terhubung</div>
+            </div>
+          </div>`,
+        mobBody: `
+          <div class="wf-box">
+            <div class="wf-h2" style="margin-bottom:6px;">Mode Pengguna</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div class="wf-box soft" style="padding:6px 8px;">( ) Masyarakat Umum</div>
+              <div class="wf-box shaded" style="padding:6px 8px;border-width:2px;">(•) <strong>Guru / Sekolah (Aktif)</strong></div>
+              <div class="wf-box soft" style="padding:6px 8px;">( ) Orang Tua</div>
+            </div>
+          </div>
+          <div class="wf-box soft" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="wf-h2">Lokasi & Batas Notifikasi</div>
+            <div class="wf-input">[ Kota Jawa Tengah ▾ ]</div>
+            <div class="wf-xs">Batas Magnitudo: <strong>M 4.5</strong><div class="wf-slider-track"><div class="wf-slider-thumb"></div></div></div>
+            <div class="wf-xs">Radius Dampak: <strong>250 km</strong><div class="wf-slider-track"><div class="wf-slider-thumb" style="left:52%;"></div></div></div>
+            <span class="wf-btn dark full">Simpan Pengaturan</span>
+          </div>
+          <div class="wf-box dashed">
+            <div class="wf-h2" style="margin-bottom:4px;">Panel Admin / BMKG</div>
+            <span class="wf-btn full">Kelola Data Titik Kumpul (50+)</span>
+          </div>`
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type') === 'mobile' ? 'mobile' : 'web';
+    const key = params.get('screen') || '02';
+    const sc = SCREENS[key] || SCREENS['02'];
+
+    const MOB_HEADERS = {
+      '01': 'Konfigurasi Awal',
+      '02': 'SiagaGempa',
+      '03': 'Informasi Gempa',
+      '04': 'Peringatan Gempa',
+      '05': 'Riwayat Notifikasi',
+      '06': 'Titik Kumpul Aman',
+      '07': 'Panduan Mitigasi',
+      '08': 'Edukasi Anak',
+      '09': 'Saya Aman',
+      '10': 'Mode & Pengaturan'
+    };
+
+    const root = document.getElementById('root');
+    if (type === 'mobile') {
+      root.innerHTML = renderMobileShell({
+        code: sc.code,
+        title: sc.title,
+        headerTitle: MOB_HEADERS[key] || 'SiagaGempa',
+        headerBadge: sc.code.split(' ')[0],
+        activeTab: sc.tab,
+        bodyHtml: sc.mobBody,
+        modalHtml: sc.mobModal || ''
+      });
+    } else {
+      root.innerHTML = renderWebShell({
+        code: sc.code,
+        title: sc.title,
+        url: sc.url,
+        activeNav: sc.nav,
+        contentHtml: sc.webBody,
+        modalHtml: sc.webModal || ''
+      });
+    }
+  </script>
+</body>
+</html>
