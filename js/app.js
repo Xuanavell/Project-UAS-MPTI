@@ -957,6 +957,15 @@
       let idx = 0;
       const renderSlide = () => {
         const s = modul.slides[idx];
+        const suaraList = window.EdukasiController.getDaftarSuaraIndonesia();
+        const suaraAktif = window.EdukasiController.pilihSuaraTerbaik();
+        const cleanVoiceLabel = (name) =>
+          name
+            .replace(/Microsoft\s+/i, '')
+            .replace(/\s*-\s*Indonesian.*$/i, '')
+            .replace(/Online\s*\(Natural\)/i, '(Natural)')
+            .trim();
+
         box.innerHTML = `
           <div class="card-head">
             <div>
@@ -968,12 +977,28 @@
           <div class="story-box">${s.svg}</div>
           <h3 style="font-size:1rem;margin-bottom:6px;">${esc(s.judul)}</h3>
           <p style="margin-bottom:12px;">${esc(s.narasi)}</p>
-          <div class="info-cell safety-note-box" style="margin-bottom:16px;">
+          <div class="info-cell safety-note-box" style="margin-bottom:14px;">
             <div class="k" style="color:var(--safe);font-weight:600;">Pesan Keselamatan</div>
             <div class="v">${esc(s.pesanKunci)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-outline" id="speakSlideBtn">${ico('volume2', 15)} Bacakan Narasi</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-outline" id="speakSlideBtn">${ico('volume2', 15)} Bacakan Narasi</button>
+              ${
+                suaraList.length > 1
+                  ? `<select class="select" id="voiceSelect" style="padding:5px 8px;font-size:0.78rem;max-width:190px;" title="Pilih suara narasi Bahasa Indonesia">
+                      ${suaraList
+                        .map(
+                          (v) =>
+                            `<option value="${esc(v.name)}" ${suaraAktif && suaraAktif.name === v.name ? 'selected' : ''}>${esc(cleanVoiceLabel(v.name))}</option>`
+                        )
+                        .join('')}
+                    </select>`
+                  : suaraAktif
+                  ? `<span class="small">Suara: ${esc(cleanVoiceLabel(suaraAktif.name))}</span>`
+                  : ''
+              }
+            </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <button class="btn btn-sm btn-outline" id="prevSlideBtn" ${idx === 0 ? 'disabled' : ''}>${ico('chevronLeft', 15)} Sebelumnya</button>
               <span class="small"><strong>${idx + 1}</strong> / ${modul.slides.length}</span>
@@ -982,8 +1007,36 @@
           </div>
         `;
         document.getElementById('closeEduModalBtn').onclick = closeGeneralModal;
-        document.getElementById('speakSlideBtn').onclick = () => {
-          const ok = window.EdukasiController.bacaNarasiAudio(`${s.judul}. ${s.narasi} ${s.pesanKunci}`);
+        const speakBtn = document.getElementById('speakSlideBtn');
+        const voiceSelect = document.getElementById('voiceSelect');
+
+        if (voiceSelect) {
+          voiceSelect.onchange = () => {
+            window.EdukasiController.setPilihanSuara(voiceSelect.value);
+            if (window.EdukasiController.sedangBerbicara()) {
+              window.EdukasiController.hentikanNarasiAudio();
+              speakBtn.innerHTML = `${ico('volume2', 15)} Bacakan Narasi`;
+            }
+            showToast(`Suara narasi diubah ke ${cleanVoiceLabel(voiceSelect.value)}.`, 'info');
+          };
+        }
+
+        speakBtn.onclick = () => {
+          if (window.EdukasiController.sedangBerbicara()) {
+            window.EdukasiController.hentikanNarasiAudio();
+            speakBtn.innerHTML = `${ico('volume2', 15)} Bacakan Narasi`;
+            return;
+          }
+          const ok = window.EdukasiController.bacaNarasiAudio(
+            [s.judul, s.narasi, `Pesan keselamatan: ${s.pesanKunci}`],
+            (playing) => {
+              const btnNow = document.getElementById('speakSlideBtn');
+              if (!btnNow) return;
+              btnNow.innerHTML = playing
+                ? `${ico('volumeX', 15)} Hentikan Suara`
+                : `${ico('volume2', 15)} Bacakan Narasi`;
+            }
+          );
           if (!ok) showToast('Browser tidak mendukung fitur narasi suara.', 'warning');
         };
         document.getElementById('prevSlideBtn').onclick = () => {
