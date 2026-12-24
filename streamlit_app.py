@@ -137,8 +137,8 @@ STREAMLIT_EMBED_CSS = """
       padding: 6px 2px !important;
       height: 60px;
       align-items: center;
-      background: #ffffff;
-      border-top: 1px solid #dfe4ea;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       z-index: 60;
     }
     .mobile-nav button {
@@ -191,11 +191,10 @@ def fetch_bmkg_live() -> dict[str, Any]:
 
 
 @st.cache_data(show_spinner=False)
-def load_static_assets() -> tuple[str, str, str, str, str]:
-    """Memuat file HTML, CSS, JS, ikon SVG, dan mockup sekali dari disk."""
+def load_static_assets() -> tuple[str, str, str, str]:
+    """Memuat file HTML, CSS, JS, dan ikon SVG sekali dari disk."""
     index_html = _read_text("index.html")
     css_text = _read_text("css/styles.css")
-    mockup_html = _read_text("mockup.html")
     icon_svg = _read_text("assets/icon.svg")
     icon_data_uri = (
         "data:image/svg+xml;base64,"
@@ -220,12 +219,12 @@ def load_static_assets() -> tuple[str, str, str, str, str]:
             js_bundle_parts.append(f"\n/* ===== {rel} ===== */\n{_safe_inline_js(content)}")
     js_bundle = "\n".join(js_bundle_parts)
 
-    return body_html, css_text, js_bundle, icon_data_uri, mockup_html
+    return body_html, css_text, js_bundle, icon_data_uri
 
 
 def build_app_html(bmkg_live: dict[str, Any]) -> str:
     """Merakit seluruh aplikasi PWA SiagaGempa menjadi satu dokumen HTML mandiri untuk Streamlit."""
-    body_html, css_text, js_bundle, icon_data_uri, mockup_html = load_static_assets()
+    body_html, css_text, js_bundle, icon_data_uri = load_static_assets()
 
     if icon_data_uri:
         body_html = body_html.replace("./assets/icon.svg", icon_data_uri)
@@ -246,7 +245,6 @@ def build_app_html(bmkg_live: dict[str, Any]) -> str:
     bootstrap_vars = (
         "window.__STREAMLIT_MODE__ = true;\n"
         f"window.__STREAMLIT_BMKG_LIVE__ = {_safe_json_js(bmkg_live)};\n"
-        f"window.__STREAMLIT_MOCKUP_HTML__ = {_safe_json_js(mockup_html)};\n"
         + scroll_patch
     )
 

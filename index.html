@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/styles.css?v=3" />
+  <link rel="stylesheet" href="./css/styles.css?v=4" />
 </head>
 <body>
   <div class="app-layout">
@@ -61,7 +61,6 @@
 
       <div class="side-footer">
         <button class="link-btn" id="openSimulatorBtn">Simulasi Peringatan</button>
-        <a href="./mockup.html" target="_blank" class="link-btn">Lihat Mockup UI/UX</a>
         <div class="small" style="margin-top:6px;">Kelompok 08 • TI UDINUS</div>
       </div>
     </aside>
@@ -83,6 +82,9 @@
             <button class="mode-btn" id="topbarModeChip" title="Ganti Mode Pengguna">
               <span id="topbarModeIcon"></span>
               <span id="topbarModeLabel">Masyarakat Umum</span>
+            </button>
+            <button class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+              <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
             <button class="icon-btn" id="openNotifBtn" title="Riwayat Peringatan Gempa" aria-label="Notifikasi">
               <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -174,6 +176,6 @@
   <script src="./js/controllers/EdukasiController.js"></script>
   <script src="./js/controllers/ProfilController.js"></script>
   <script src="./js/controllers/SafetyController.js"></script>
-  <script src="./js/app.js?v=3"></script>
+  <script src="./js/app.js?v=4"></script>
 </body>
 </html>

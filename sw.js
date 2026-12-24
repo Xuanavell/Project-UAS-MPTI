@@ -1,11 +1,10 @@
 // Service Worker — SiagaGempa Jateng v2 (SKPL-SC-08)
 // Strategi network-first agar pembaruan UI langsung tampil, dengan fallback cache penuh saat offline.
 
-const CACHE_NAME = 'siagagempa-jateng-v3';
+const CACHE_NAME = 'siagagempa-jateng-v5';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './mockup.html',
   './manifest.json',
   './assets/icon.svg',
   './css/styles.css',

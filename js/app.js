@@ -65,6 +65,25 @@
     }
   }
 
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    window.LocalDB.set('tema', t);
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.innerHTML = t === 'dark' ? ico('sun', 17) : ico('moon', 17);
+      btn.title = t === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    showToast(next === 'dark' ? 'Mode Gelap diaktifkan.' : 'Mode Terang diaktifkan.', 'info');
+    if (appState.currentView === 'mode') renderCurrentView();
+  }
+
   function applyUserModeHeader() {
     const user = window.ProfilController.getPengguna();
     document.getElementById('topbarModeIcon').innerHTML = ico(modeIconName(user.modePengguna), 15);
@@ -949,9 +968,9 @@
           <div class="story-box">${s.svg}</div>
           <h3 style="font-size:1rem;margin-bottom:6px;">${esc(s.judul)}</h3>
           <p style="margin-bottom:12px;">${esc(s.narasi)}</p>
-          <div class="info-cell" style="background:var(--safe-soft);border-color:#bbf7d0;margin-bottom:16px;">
+          <div class="info-cell safety-note-box" style="margin-bottom:16px;">
             <div class="k" style="color:var(--safe);font-weight:600;">Pesan Keselamatan</div>
-            <div class="v" style="color:#14532d;">${esc(s.pesanKunci)}</div>
+            <div class="v">${esc(s.pesanKunci)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-outline" id="speakSlideBtn">${ico('volume2', 15)} Bacakan Narasi</button>
@@ -1147,8 +1166,8 @@
 
       <section class="safe-banner">
         <div>
-          <div style="font-weight:700;font-size:1.05rem;color:#14532d;">Kirim Kabar Keselamatan Cepat</div>
-          <div class="small" style="color:#166534;margin-top:2px;">
+          <div class="safe-banner-title">Kirim Kabar Keselamatan Cepat</div>
+          <div class="safe-banner-sub">
             Pelapor: ${esc(user.nama)} (${esc(user.modePengguna)}) • Koordinat: ${user.latitude}, ${user.longitude}
           </div>
         </div>
@@ -1407,14 +1426,23 @@
             <div class="card-title">${ico('database', 16)} Pengujian Demo & Kelola Data (Admin)</div>
           </div>
           <p class="muted" style="margin-bottom:12px;">
-            Alat bantu untuk menguji peringatan dini gempa BMKG, mode luring (offline), pengelolaan data titik kumpul Jawa Tengah, serta membuka dokumen mockup UI/UX.
+            Alat bantu untuk menguji peringatan dini gempa BMKG, mode luring (offline), serta pengelolaan data titik kumpul aman Jawa Tengah.
           </p>
 
           <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="info-cell" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;">Tema Tampilan Aplikasi</div>
+                <div class="small">Pilih tampilan Terang atau Gelap</div>
+              </div>
+              <div class="seg-group">
+                <button type="button" class="seg-btn ${(document.documentElement.getAttribute('data-theme') || 'light') === 'light' ? 'active' : ''}" id="setLightThemeBtn">${ico('sun', 14)} Terang</button>
+                <button type="button" class="seg-btn ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'active' : ''}" id="setDarkThemeBtn">${ico('moon', 14)} Gelap</button>
+              </div>
+            </div>
             <button class="btn btn-outline" style="justify-content:flex-start;" id="openSimFromSettings">${ico('alertTriangle', 16)} Simulasi Peringatan Gempa & Mode Offline</button>
             <button class="btn btn-outline" style="justify-content:flex-start;" id="openAdminFromSettings">${ico('mapPin', 16)} Kelola Data Titik Kumpul Jawa Tengah (${window.EvakuasiController.getSemuaTitik().length})</button>
             <button class="btn btn-outline" style="justify-content:flex-start;" id="reopenOnboardingBtn">${ico('refresh', 16)} Tampilkan Ulang Layar Konfigurasi Awal</button>
-            <a href="./mockup.html" target="_blank" class="btn btn-primary" style="justify-content:flex-start;">${ico('layout', 16)} Buka Halaman Mockup UI/UX (Siap Cetak PDF)</a>
           </div>
 
           <div class="divider"></div>
@@ -1471,6 +1499,14 @@
       showToast('Pengaturan berhasil disimpan.', 'success');
       renderModePengaturan(root);
     });
+    document.getElementById('setLightThemeBtn')?.addEventListener('click', () => {
+      applyTheme('light');
+      renderModePengaturan(root);
+    });
+    document.getElementById('setDarkThemeBtn')?.addEventListener('click', () => {
+      applyTheme('dark');
+      renderModePengaturan(root);
+    });
     document.getElementById('openSimFromSettings')?.addEventListener('click', () => openSimulatorModal());
     document.getElementById('openAdminFromSettings')?.addEventListener('click', () => openAdminTitikKumpulModal());
     document.getElementById('reopenOnboardingBtn')?.addEventListener('click', () => openOnboardingModal());
@@ -1513,10 +1549,10 @@
           </div>
         </div>
 
-        <div class="info-cell" style="background:var(--danger-soft);border-color:#fecaca;margin-bottom:14px;">
-          <div style="font-weight:700;color:#991b1b;font-size:0.88rem;margin-bottom:4px;">Tindakan Cepat (${esc(user.modePengguna)})</div>
-          <div style="font-size:0.88rem;color:#7f1d1d;">${esc(hasil.modeHint)}</div>
-          <div class="small" style="margin-top:6px;color:#991b1b;">Merunduk (Drop) • Berlindung di kolong meja (Cover) • Berpegangan (Hold On)</div>
+        <div class="alert-hint-box">
+          <div class="alert-hint-title">Tindakan Cepat (${esc(user.modePengguna)})</div>
+          <div style="font-size:0.88rem;">${esc(hasil.modeHint)}</div>
+          <div class="small" style="margin-top:6px;">Merunduk (Drop) • Berlindung di kolong meja (Cover) • Berpegangan (Hold On)</div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
@@ -1862,30 +1898,19 @@
   // BOOTSTRAP
   // =========================================================================
   async function bootstrap() {
+    applyTheme(window.LocalDB.get('tema', 'light'));
     applyUserModeHeader();
 
     if (!window.__STREAMLIT_MODE__ && 'serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker
-        .register('./sw.js?v=3')
+        .register('./sw.js?v=5')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     }
     if (!window.__STREAMLIT_MODE__ && 'caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'siagagempa-jateng-v3').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'siagagempa-jateng-v5').forEach((k) => caches.delete(k));
       }).catch(() => {});
-    }
-    // Di Streamlit Cloud, tautan mockup.html dibuka lewat Blob URL agar tidak 404 di dalam iframe
-    if (window.__STREAMLIT_MODE__ && window.__STREAMLIT_MOCKUP_HTML__) {
-      document.addEventListener('click', (e) => {
-        const link = e.target.closest('a[href="./mockup.html"]');
-        if (link) {
-          e.preventDefault();
-          const blob = new Blob([window.__STREAMLIT_MOCKUP_HTML__], { type: 'text/html;charset=utf-8' });
-          const blobUrl = URL.createObjectURL(blob);
-          window.open(blobUrl, '_blank');
-        }
-      });
     }
 
     document.getElementById('brandHomeBtn')?.addEventListener('click', () => navigateTo('beranda'));
@@ -1893,6 +1918,7 @@
       btn.addEventListener('click', () => navigateTo(btn.dataset.view));
     });
     document.getElementById('topbarModeChip')?.addEventListener('click', () => navigateTo('mode'));
+    document.getElementById('themeToggleBtn')?.addEventListener('click', () => toggleTheme());
     document.getElementById('openNotifBtn')?.addEventListener('click', () => openNotifModal());
     document.getElementById('openSimulatorBtn')?.addEventListener('click', () => openSimulatorModal());
     document.getElementById('restoreOnlineBtn')?.addEventListener('click', () => toggleSimulatedOffline(false));
