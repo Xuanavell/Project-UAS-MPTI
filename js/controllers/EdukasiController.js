@@ -7,6 +7,15 @@ window.EdukasiController = (() => {
   let isSpeaking = false;
   let speakSessionId = 0;
   let pauseTimer = null;
+  let activeAudioEl = null;
+
+  function hasNeuralAudio(slideKey) {
+    return !!(
+      slideKey &&
+      window.__STREAMLIT_NARASI_AUDIO__ &&
+      window.__STREAMLIT_NARASI_AUDIO__[slideKey]
+    );
+  }
 
   function scoreIndonesianVoice(v) {
     const lang = (v.lang || '').toLowerCase();
@@ -104,7 +113,40 @@ window.EdukasiController = (() => {
     return !exists;
   }
 
-  function bacaNarasiAudio(teks, onStateChange = null) {
+  function bacaNarasiAudio(teks, onStateChange = null, slideKey = null) {
+    // Prioritas 1: Audio MP3 Neural ceria (GadisNeural ala narator TikTok/CapCut dari server Streamlit)
+    if (hasNeuralAudio(slideKey)) {
+      try {
+        hentikanNarasiAudio();
+        const session = ++speakSessionId;
+        const audio = new Audio(window.__STREAMLIT_NARASI_AUDIO__[slideKey]);
+        activeAudioEl = audio;
+        isSpeaking = true;
+        if (typeof onStateChange === 'function') onStateChange(true, 'Gadis Neural (Ceria)');
+
+        audio.onended = () => {
+          if (session !== speakSessionId) return;
+          isSpeaking = false;
+          activeAudioEl = null;
+          if (typeof onStateChange === 'function') onStateChange(false, 'Gadis Neural (Ceria)');
+        };
+        audio.onerror = () => {
+          if (session !== speakSessionId) return;
+          isSpeaking = false;
+          activeAudioEl = null;
+          if (typeof onStateChange === 'function') onStateChange(false, '');
+        };
+        audio.play().catch(() => {
+          isSpeaking = false;
+          activeAudioEl = null;
+          if (typeof onStateChange === 'function') onStateChange(false, '');
+        });
+        return true;
+      } catch {
+        // lanjut fallback ke Web Speech API
+      }
+    }
+
     if (!('speechSynthesis' in window)) return false;
     try {
       hentikanNarasiAudio();
@@ -174,6 +216,15 @@ window.EdukasiController = (() => {
       clearTimeout(pauseTimer);
       pauseTimer = null;
     }
+    if (activeAudioEl) {
+      try {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      } catch {
+        // abaikan
+      }
+      activeAudioEl = null;
+    }
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
@@ -206,6 +257,7 @@ window.EdukasiController = (() => {
     getDaftarModulAnak,
     getKontenModul,
     toggleUnduhOffline,
+    hasNeuralAudio,
     getDaftarSuaraIndonesia,
     pilihSuaraTerbaik,
     setPilihanSuara,

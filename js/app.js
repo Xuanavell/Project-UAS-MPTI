@@ -957,6 +957,8 @@
       let idx = 0;
       const renderSlide = () => {
         const s = modul.slides[idx];
+        const slideKey = `${modul.idMateri}_${idx}`;
+        const pakaiNeural = window.EdukasiController.hasNeuralAudio(slideKey);
         const suaraList = window.EdukasiController.getDaftarSuaraIndonesia();
         const suaraAktif = window.EdukasiController.pilihSuaraTerbaik();
         const cleanVoiceLabel = (name) =>
@@ -985,7 +987,9 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-outline" id="speakSlideBtn">${ico('volume2', 15)} Bacakan Narasi</button>
               ${
-                suaraList.length > 1
+                pakaiNeural
+                  ? `<span class="tag tag-blue">Suara Neural Ceria</span>`
+                  : suaraList.length > 1
                   ? `<select class="select" id="voiceSelect" style="padding:5px 8px;font-size:0.78rem;max-width:190px;" title="Pilih suara narasi Bahasa Indonesia">
                       ${suaraList
                         .map(
@@ -1035,7 +1039,8 @@
               btnNow.innerHTML = playing
                 ? `${ico('volumeX', 15)} Hentikan Suara`
                 : `${ico('volume2', 15)} Bacakan Narasi`;
-            }
+            },
+            slideKey
           );
           if (!ok) showToast('Browser tidak mendukung fitur narasi suara.', 'warning');
         };

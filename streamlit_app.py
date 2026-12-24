@@ -13,7 +13,9 @@ Cara deploy ke Streamlit Community Cloud (https://share.streamlit.io):
 
 from __future__ import annotations
 
+import asyncio
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import urllib.request
@@ -23,12 +25,58 @@ from typing import Any
 import streamlit as st
 import streamlit.components.v1 as components
 
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
+
 BASE_DIR = Path(__file__).resolve().parent
 
 BMKG_ENDPOINTS = {
     "autogempa": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
     "gempaterkini": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
     "gempadirasakan": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+}
+
+# Naskah narasi bercerita yang ceria & ekspresif (ala narator TikTok/CapCut)
+# Menggunakan Microsoft Neural TTS id-ID-GadisNeural (pitch & tempo ceria).
+NARASI_SCRIPTS = {
+    "EDU-01_0": (
+        "Halo teman-teman! Yuk dengerin cerita Bima dan Rara! "
+        "Suatu pagi di kelas TK Bintang, tiba-tiba lantai terasa bergoyang... grr, grr! "
+        "Wah, lampu gantung juga ikut berayun! "
+        "Tapi Bima dan Rara tidak menangis, lho! Karena Ibu Guru sudah mengajari Jurus Kura-Kura! "
+        "Ingat ya teman-teman, tetap tenang dan dengarkan suara Ibu atau Bapak Guru!"
+    ),
+    "EDU-01_1": (
+        "Nah, sekarang ayo lihat Jurus Kura-Kura! "
+        "Bima langsung merunduk di bawah meja yang kuat! "
+        "Kedua tangannya menutup kepala dan leher rapat-rapat, persis seperti kura-kura yang masuk ke dalam tempurungnya! "
+        "Yuk hafalkan tiga jurusnya: pertama merunduk, kedua masuk bawah meja, ketiga pegang erat kaki meja sampai guncangan berhenti!"
+    ),
+    "EDU-01_2": (
+        "Horeee! Guncangannya sudah berhenti! "
+        "Ibu Guru meniup peluit dan mengajak Bima, Rara, dan semua teman-teman berjalan rapi ke lapangan terbuka! "
+        "Ingat ya, tidak boleh lari dan tidak boleh dorong-dorongan! "
+        "Hebat sekali, semuanya sampai dengan selamat di titik kumpul aman!"
+    ),
+    "EDU-02_0": (
+        "Hai sobat siaga! Pernah bayangin kalau gempa terjadi pas lagi belajar di kelas? "
+        "Nah, saat pelajaran IPA di SD Negeri Semarang, ponsel Pak Guru langsung berbunyi dari aplikasi Siaga Gempa BMKG! "
+        "Pak Guru segera berseru dengan tenang supaya seluruh siswa siap melindungi diri. "
+        "Ingat ya, selalu perhatikan arahan Guru dengan cepat!"
+    ),
+    "EDU-02_1": (
+        "Kalau tidak ada meja di dekatmu, jangan bingung ya! "
+        "Langsung pakai tas sekolah atau buku tebal untuk melindungi kepala dan lehermu! "
+        "Jauhi jendela kaca, papan tulis gantung, dan lemari buku yang mudah roboh. "
+        "Kepala adalah bagian paling penting yang harus selalu kita lindungi!"
+    ),
+    "EDU-02_2": (
+        "Saat guncangan selesai dan kita keluar menuju titik kumpul, ingat prinsip 3T ya! "
+        "Tidak berlari, tidak mendorong teman, dan tidak kembali ke kelas untuk mengambil barang! "
+        "Di lapangan, Pak Guru langsung menekan tombol Saya Aman supaya Ayah dan Ibu di rumah jadi tenang dan lega!"
+    ),
 }
 
 JS_LOAD_ORDER = [
@@ -190,6 +238,43 @@ def fetch_bmkg_live() -> dict[str, Any]:
     return result
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def generate_cheerful_narration_audio() -> dict[str, str]:
+    """Men-generate audio MP3 Neural ceria (id-ID-GadisNeural) untuk seluruh slide cerita anak."""
+    if edge_tts is None:
+        return {}
+
+    async def _synth_one(key: str, text: str) -> tuple[str, str]:
+        try:
+            comm = edge_tts.Communicate(
+                text=text,
+                voice="id-ID-GadisNeural",
+                rate="+5%",
+                pitch="+9Hz",
+            )
+            chunks: list[bytes] = []
+            async for item in comm.stream():
+                if item.get("type") == "audio":
+                    chunks.append(item["data"])
+            audio_bytes = b"".join(chunks)
+            if audio_bytes:
+                b64 = base64.b64encode(audio_bytes).decode("ascii")
+                return key, f"data:audio/mpeg;base64,{b64}"
+        except Exception:
+            pass
+        return key, ""
+
+    async def _synth_all() -> dict[str, str]:
+        pairs = await asyncio.gather(*(_synth_one(k, v) for k, v in NARASI_SCRIPTS.items()))
+        return {k: uri for k, uri in pairs if uri}
+
+    try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, _synth_all()).result(timeout=28)
+    except Exception:
+        return {}
+
+
 @st.cache_data(show_spinner=False)
 def load_static_assets() -> tuple[str, str, str, str]:
     """Memuat file HTML, CSS, JS, dan ikon SVG sekali dari disk."""
@@ -222,7 +307,7 @@ def load_static_assets() -> tuple[str, str, str, str]:
     return body_html, css_text, js_bundle, icon_data_uri
 
 
-def build_app_html(bmkg_live: dict[str, Any]) -> str:
+def build_app_html(bmkg_live: dict[str, Any], narasi_audio: dict[str, str]) -> str:
     """Merakit seluruh aplikasi PWA SiagaGempa menjadi satu dokumen HTML mandiri untuk Streamlit."""
     body_html, css_text, js_bundle, icon_data_uri = load_static_assets()
 
@@ -245,6 +330,7 @@ def build_app_html(bmkg_live: dict[str, Any]) -> str:
     bootstrap_vars = (
         "window.__STREAMLIT_MODE__ = true;\n"
         f"window.__STREAMLIT_BMKG_LIVE__ = {_safe_json_js(bmkg_live)};\n"
+        f"window.__STREAMLIT_NARASI_AUDIO__ = {_safe_json_js(narasi_audio)};\n"
         + scroll_patch
     )
 
@@ -350,7 +436,8 @@ def main() -> None:
     )
 
     bmkg_live = fetch_bmkg_live()
-    app_html = build_app_html(bmkg_live)
+    narasi_audio = generate_cheerful_narration_audio()
+    app_html = build_app_html(bmkg_live, narasi_audio)
     components.html(app_html, height=800, scrolling=False)
 
 
