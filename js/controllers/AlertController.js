@@ -31,13 +31,14 @@ window.AlertController = (() => {
   }
 
   /**
-   * Membuat file WAV alarm peringatan dini gempa gaya WEA / EAS resmi
-   * (Dual-Tone 853 Hz + 960 Hz + sub-punch 440 Hz, volume maksimal & tegas).
+   * Membuat file WAV Sirine Peringatan Bencana (Civil Defense / Disaster Siren)
+   * 44.1 kHz, sapuan gagah 360 Hz -> 720 Hz -> 360 Hz (siklus 3.2 detik),
+   * harmonik terompet dual-rotor + gema ruang terbuka, volume maksimal.
    */
   function getAlarmWavUrl() {
     if (alarmWavUrl) return alarmWavUrl;
-    const sampleRate = 22050;
-    const durationSec = 2.4;
+    const sampleRate = 44100;
+    const durationSec = 3.2;
     const numSamples = Math.floor(sampleRate * durationSec);
     const buffer = new ArrayBuffer(44 + numSamples * 2);
     const view = new DataView(buffer);
@@ -60,38 +61,51 @@ window.AlertController = (() => {
     writeStr(36, 'data');
     view.setUint32(40, numSamples * 2, true);
 
-    // 3 hentakan tegas ala Wireless Emergency Alert (WEA): Pendek - Pendek - Panjang
-    const bursts = [
-      [0.0, 0.42],
-      [0.56, 0.98],
-      [1.14, 2.08]
-    ];
+    const dry = new Float32Array(numSamples);
+    let phaseA = 0;
+    let phaseB = 0;
 
-    const fadeSec = 0.012;
     for (let i = 0; i < numSamples; i++) {
       const t = i / sampleRate;
-      let env = 0;
-      for (let b = 0; b < bursts.length; b++) {
-        const [start, end] = bursts[b];
-        if (t >= start && t <= end) {
-          const fadeIn = Math.min(1, (t - start) / fadeSec);
-          const fadeOut = Math.min(1, (end - t) / fadeSec);
-          env = Math.min(fadeIn, fadeOut);
-          break;
-        }
+      // Kurva sirine bencana klasik: naik mantap (0-1.35s), tahan puncak (1.35-1.75s), turun dramatis (1.75-3.2s)
+      let ratio = 0;
+      if (t < 1.35) {
+        const u = t / 1.35;
+        ratio = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      } else if (t < 1.75) {
+        ratio = 1.0;
+      } else {
+        const u = (t - 1.75) / (durationSec - 1.75);
+        ratio = 0.5 + 0.5 * Math.cos(Math.PI * u);
       }
 
-      let pcm = 0;
-      if (env > 0) {
-        // Dual-tone resmi EAS/WEA (853 Hz + 960 Hz) ditambah bobot rendah 440 Hz agar mantap di speaker
-        const s1 = Math.sin(2 * Math.PI * 853 * t);
-        const s2 = Math.sin(2 * Math.PI * 960 * t);
-        const sLow = Math.sin(2 * Math.PI * 440 * t);
-        const raw = (s1 * 0.52 + s2 * 0.52 + sLow * 0.24) * 1.15;
-        // Soft-clipping agar suara maksimal kencang tanpa pecah kasar
-        pcm = Math.tanh(raw) * 0.96 * env;
-      }
+      const freq = 360 + 360 * ratio; // 360 Hz s.d. 720 Hz (berat, tegas, tidak melengking)
+      phaseA += (2 * Math.PI * freq) / sampleRate;
+      phaseB += (2 * Math.PI * (freq * 1.007)) / sampleRate; // Dual-rotor detune ala sirine mekanik asli
 
+      // Harmonik terompet sirine (fundamental + oktaf + 3rd + 4th harmonic)
+      const hornA =
+        Math.sin(phaseA) * 0.55 +
+        Math.sin(phaseA * 2) * 0.28 +
+        Math.sin(phaseA * 3) * 0.16 +
+        Math.sin(phaseA * 4) * 0.08;
+      const hornB =
+        Math.sin(phaseB) * 0.45 +
+        Math.sin(phaseB * 2) * 0.22 +
+        Math.sin(phaseB * 3) * 0.12;
+
+      dry[i] = (hornA + hornB) * 0.68;
+    }
+
+    // Tambah efek gema ruang terbuka (outdoor echo) melingkar agar loop 100% mulus tanpa bunyi putus
+    const d1 = Math.floor(sampleRate * 0.14);
+    const d2 = Math.floor(sampleRate * 0.29);
+    for (let i = 0; i < numSamples; i++) {
+      const idx1 = (i - d1 + numSamples) % numSamples;
+      const idx2 = (i - d2 + numSamples) % numSamples;
+      const mixed = dry[i] + dry[idx1] * 0.30 + dry[idx2] * 0.16;
+      // Maksimalkan kekerasan suara dengan soft-saturation hangat
+      const pcm = Math.tanh(mixed * 1.45) * 0.98;
       view.setInt16(44 + i * 2, Math.floor(pcm * 32767), true);
     }
 
@@ -109,36 +123,39 @@ window.AlertController = (() => {
         audioCtx.resume().catch(() => {});
       }
 
-      const playBurst = (startOffset, dur) => {
+      const playSweep = () => {
         if (!audioCtx || !isAlarmPlaying) return;
-        const now = audioCtx.currentTime + startOffset;
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1600, now);
+
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.75, now + 0.015);
-        gain.gain.setValueAtTime(0.75, now + dur - 0.015);
-        gain.gain.linearRampToValueAtTime(0.001, now + dur);
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.75, now + 0.12);
+        gain.gain.setValueAtTime(0.75, now + 3.05);
+        gain.gain.linearRampToValueAtTime(0.01, now + 3.2);
+
+        filter.connect(gain);
         gain.connect(audioCtx.destination);
 
-        [853, 960, 440].forEach((freq, idx) => {
+        [1.0, 1.007].forEach((mult) => {
           const osc = audioCtx.createOscillator();
-          osc.type = idx === 2 ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.connect(gain);
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(360 * mult, now);
+          osc.frequency.linearRampToValueAtTime(720 * mult, now + 1.35);
+          osc.frequency.setValueAtTime(720 * mult, now + 1.75);
+          osc.frequency.linearRampToValueAtTime(360 * mult, now + 3.2);
+          osc.connect(filter);
           osc.start(now);
-          osc.stop(now + dur + 0.01);
+          osc.stop(now + 3.22);
         });
       };
 
-      const playPattern = () => {
-        if (!audioCtx || !isAlarmPlaying) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        playBurst(0.0, 0.42);
-        playBurst(0.56, 0.42);
-        playBurst(1.14, 0.92);
-      };
-
-      playPattern();
-      alarmInterval = setInterval(playPattern, 2400);
+      playSweep();
+      alarmInterval = setInterval(playSweep, 3200);
     } catch {
       // abaikan bila perangkat bisu / blokir audio
     }
