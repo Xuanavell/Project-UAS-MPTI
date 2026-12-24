@@ -31,13 +31,13 @@ window.AlertController = (() => {
   }
 
   /**
-   * Membuat file WAV sirine peringatan dini gempa (durasi 1.6 detik, 16-bit PCM mono)
-   * secara langsung di memori browser (100% offline & bebas CORS).
+   * Membuat file WAV alarm peringatan dini gempa gaya WEA / EAS resmi
+   * (Dual-Tone 853 Hz + 960 Hz + sub-punch 440 Hz, volume maksimal & tegas).
    */
   function getAlarmWavUrl() {
     if (alarmWavUrl) return alarmWavUrl;
     const sampleRate = 22050;
-    const durationSec = 1.6;
+    const durationSec = 2.4;
     const numSamples = Math.floor(sampleRate * durationSec);
     const buffer = new ArrayBuffer(44 + numSamples * 2);
     const view = new DataView(buffer);
@@ -51,8 +51,8 @@ window.AlertController = (() => {
     writeStr(8, 'WAVE');
     writeStr(12, 'fmt ');
     view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true); // PCM
-    view.setUint16(22, 1, true); // mono
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
     view.setUint32(24, sampleRate, true);
     view.setUint32(28, sampleRate * 2, true);
     view.setUint16(32, 2, true);
@@ -60,29 +60,38 @@ window.AlertController = (() => {
     writeStr(36, 'data');
     view.setUint32(40, numSamples * 2, true);
 
-    let phase = 0;
+    // 3 hentakan tegas ala Wireless Emergency Alert (WEA): Pendek - Pendek - Panjang
+    const bursts = [
+      [0.0, 0.42],
+      [0.56, 0.98],
+      [1.14, 2.08]
+    ];
+
+    const fadeSec = 0.012;
     for (let i = 0; i < numSamples; i++) {
       const t = i / sampleRate;
-      let amp = 0;
-      let freq = 880;
-
-      // Pola peringatan gempa: 2 bip tegas (880Hz -> 1180Hz) + nada naik darurat
-      if (t < 0.22) {
-        freq = 920;
-        amp = 0.65;
-      } else if (t >= 0.30 && t < 0.52) {
-        freq = 1220;
-        amp = 0.65;
-      } else if (t >= 0.62 && t < 1.38) {
-        const p = (t - 0.62) / 0.76;
-        freq = 780 + 520 * Math.sin(p * Math.PI);
-        amp = 0.72;
+      let env = 0;
+      for (let b = 0; b < bursts.length; b++) {
+        const [start, end] = bursts[b];
+        if (t >= start && t <= end) {
+          const fadeIn = Math.min(1, (t - start) / fadeSec);
+          const fadeOut = Math.min(1, (end - t) / fadeSec);
+          env = Math.min(fadeIn, fadeOut);
+          break;
+        }
       }
 
-      // Envelope halus agar tidak bunyi "klik"
-      const sampleVal = amp > 0 ? Math.sin(phase) * 0.75 + Math.sin(phase * 2) * 0.25 : 0;
-      phase += (2 * Math.PI * freq) / sampleRate;
-      const pcm = Math.max(-1, Math.min(1, sampleVal * amp));
+      let pcm = 0;
+      if (env > 0) {
+        // Dual-tone resmi EAS/WEA (853 Hz + 960 Hz) ditambah bobot rendah 440 Hz agar mantap di speaker
+        const s1 = Math.sin(2 * Math.PI * 853 * t);
+        const s2 = Math.sin(2 * Math.PI * 960 * t);
+        const sLow = Math.sin(2 * Math.PI * 440 * t);
+        const raw = (s1 * 0.52 + s2 * 0.52 + sLow * 0.24) * 1.15;
+        // Soft-clipping agar suara maksimal kencang tanpa pecah kasar
+        pcm = Math.tanh(raw) * 0.96 * env;
+      }
+
       view.setInt16(44 + i * 2, Math.floor(pcm * 32767), true);
     }
 
@@ -100,31 +109,36 @@ window.AlertController = (() => {
         audioCtx.resume().catch(() => {});
       }
 
-      const playTone = () => {
+      const playBurst = (startOffset, dur) => {
         if (!audioCtx || !isAlarmPlaying) return;
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
+        const now = audioCtx.currentTime + startOffset;
         const gain = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(820, now);
-        osc.frequency.linearRampToValueAtTime(1260, now + 0.35);
-        osc.frequency.linearRampToValueAtTime(820, now + 0.7);
-
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
-
-        osc.connect(gain);
+        gain.gain.linearRampToValueAtTime(0.75, now + 0.015);
+        gain.gain.setValueAtTime(0.75, now + dur - 0.015);
+        gain.gain.linearRampToValueAtTime(0.001, now + dur);
         gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.78);
+
+        [853, 960, 440].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx === 2 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + dur + 0.01);
+        });
       };
 
-      playTone();
-      alarmInterval = setInterval(playTone, 1000);
+      const playPattern = () => {
+        if (!audioCtx || !isAlarmPlaying) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        playBurst(0.0, 0.42);
+        playBurst(0.56, 0.42);
+        playBurst(1.14, 0.92);
+      };
+
+      playPattern();
+      alarmInterval = setInterval(playPattern, 2400);
     } catch {
       // abaikan bila perangkat bisu / blokir audio
     }
@@ -147,7 +161,7 @@ window.AlertController = (() => {
       const url = getAlarmWavUrl();
       const audio = new Audio(url);
       audio.loop = true;
-      audio.volume = 0.9;
+      audio.volume = 1.0;
       alarmAudioEl = audio;
 
       const playPromise = audio.play();
